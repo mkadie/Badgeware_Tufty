@@ -1,29 +1,43 @@
 # RESTART — read this first
 
-## STATE 2026-12-03 — tree set up, nothing on hardware yet
+## STATE 2026-12-03 (afternoon) — both sides built and tested off-device; not yet on hardware
 
-- **This repo created** (`mkadie/Badgeware_Tufty`, private) with both projects as
-  branch-tracking submodules.
-- **SipNPuff `i2c-target-badge`** (38fdd89): the Pico serves the 8-byte report as an I2C
-  target at 0x42 on GP18 / GP19; the MicroPython badge driver
-  (`host/micropython/sipnpuff_badge.py`) polls it with a timeout and a frozen-counter
-  fallback. 13 desktop tests run both ends against each other. Bit order now matches the
-  handoff (bit 0 sip, bit 1 puff). **Not run on the Pico or the badge.**
-- **bunnyfeedingfrenzy `badgeware-port`** (7e099b8): only the handoff so far. The port
-  itself (handoff §7) has not started.
-- **Handoff §12 question 1 is answered:** the cap device is a Raspberry Pi Pico or Pico 2
-  (RP2040 / RP2350) running **CircuitPython 10.2.0**, using its `i2ctarget` module
-  (SipNPuff `FIRMWARE_NOTES.md`). Question 2 (public by contest day, licence) is open.
+- **bunnyfeedingfrenzy `badgeware-port`** (a2e55c7): the Tufty port is written.
+  `badge/` is the app folder (`/system/apps/bunny_feeding_frenzy`): BadgewareBackend over
+  the real Badgeware builtins (read from pimoroni/tufty2350 + badgeware-docs, not guessed),
+  KeyAim, tilt from the Multi-Sensor Stick, HEAD aim + sip/puff clicks from the cap,
+  letter picker for initials, baked sprite sheet. Shared files changed only for
+  MicroPython (paths via `_compat.py`, data in `/state/bunny_*.json`, no `math.hypot`)
+  and to let the backend supply wording and aim/fire choices.
+  - Tested: `python tools/badge_sim.py` (PIL stand-in, screenshots in tools/sim_out/),
+    `micropython tools/mpy_smoke.py` (whole tour under **real MicroPython 1.26** with
+    no-op drawing: every screen, all aim/fire modes, scores and settings saved), desktop
+    build still runs.
+  - **Not tested:** the real Badgeware drawing calls, fonts, frame rate, the I2C bus.
+- **SipNPuff `i2c-target-badge`** (75701f5): adds `tools/deploy_pico.sh` (backs up the
+  CIRCUITPY drive, copies modules, sets `output_mode = i2c_target` in the device's own
+  config.txt). 13 tests pass. **Not run on the Pico.**
+- Handoff §12 Q1 answered (cap = Pico, CircuitPython 10.2.0). Q2 (public / licence) open.
+- `mpremote` is installed at `~/.local/share/badgeware-venv/bin/mpremote`.
 
-## Next
+## Badge controls (as built)
 
-1. Badge on the bench: handoff §6 step 0 (back up, REPL, buttons, I2C scan, IMU, blit
-   benchmark, image format). Record results in the handoff.
-2. Cap: put the Pico in `output_mode = i2c_target`, wire GP18 → SDA, GP19 → SCL,
-   GND → GND, confirm 0x42 shows in the badge's scan and the counter advances.
-3. Port gates 1–9 in the handoff §9.
+A/C/UP/DOWN aim (hold to speed up) · B = click/throw · A+C pause · UP+DOWN recentre ·
+HOME = launcher. Cap: sip or puff = B, double puff = pause. Name entry: UP/DOWN letter,
+C next, A back, B save.
 
-## On the Ventuno (2026-12-02 bench check)
+## Next (needs the devices on the bench)
 
-No Pico and no badge were enumerated on the Ventuno's USB. The older standalone
+1. Badge: back up the drive (disk mode, double-tap RESET), then handoff §6 step 0 via
+   mpremote: firmware version, `help('modules')`, buttons, I2C scan, IMU, fps. Record in
+   the handoff.
+2. `bunnyfeedingfrenzy/tools/deploy.sh` (disk mode) or `--mpremote`; launch from the menu;
+   watch `[bff] N fps` on the REPL. Under 20 fps: try `BadgewareBackend(lores=True)`.
+3. Pico: `SipNPuff/tools/deploy_pico.sh`; wire GP18→SDA, GP19→SCL, GND→GND (no 3V3);
+   look for 0x42 in the badge's scan and `[bff] cap found at 0x42` on the REPL.
+4. Gates 3–9 of the handoff §9.
+
+## On the Ventuno
+
+Backups of device drives go to `backups/` here (gitignored). The older standalone
 checkout `~/dev/claude/SipNPuff` is superseded by `SipNPuff/` here.

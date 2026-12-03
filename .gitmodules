@@ -1,0 +1,8 @@
+[submodule "bunnyfeedingfrenzy"]
+	path = bunnyfeedingfrenzy
+	url = https://github.com/mkadie/bunnyfeedingfrenzy
+	branch = badgeware-port
+[submodule "SipNPuff"]
+	path = SipNPuff
+	url = https://github.com/mkadie/SipNPuff
+	branch = i2c-target-badge

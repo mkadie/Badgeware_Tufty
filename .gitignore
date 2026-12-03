@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+# badge backups from handoff step 0.1 can be large and personal: keep them out of git
+backups/

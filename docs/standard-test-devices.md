@@ -58,7 +58,10 @@ a clear example:
 * It has a standard **Qw/ST (Qwiic / STEMMA QT) I2C port**. Electrically and
   mechanically it is open: the cap plugs in with three wires (SDA, SCL, GND).
 * Its USB port is a *device* port, used for power, the REPL and disk mode. It cannot
-  take a USB keyboard, so the universal path in §2 is not available.
+  take a USB keyboard, so the universal path in §2 is not available. Plugging the cap's
+  USB cable into the badge does nothing: both are USB devices, and a keyboard or mouse
+  needs a host (a PC, tablet, phone or the XAC) to talk to. Even host-capable firmware
+  would not help on its own, because the stock apps only read the five buttons.
 * **No stock app reads the I2C port for input.** Every one of the 16 apps reads only the
   five buttons (A, B, C, UP, DOWN), or no input at all. None of them polls the port for "keyboard equivalents".
 

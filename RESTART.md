@@ -1,5 +1,26 @@
 # RESTART — read this first
 
+## STATE 2026-12-03 (night) — Sip-N-Puff link WORKS: owner throws carrots by sip/puff
+
+- **Cap wired and working on hardware (21:40):** IO header pin 2 (GP18)→SDA, pin 3
+  (GP19)→SCL, pin 7→GND, no 3V3; Pico on its own USB. Badge console: `[bff] cap found at
+  0x42`; the owner throws carrots with sip/puff. Picture:
+  `SipNPuff/docs/wiring_i2c_target_badge.png`.
+- **Drop-outs:** the cap missed ~1 poll in 80 (Pico busy with sensors / screen / log
+  line), and one miss dropped the link for 1 s (19 "cap lost" in 2 min). Fixed in
+  bunnyfeedingfrenzy 4749d21 (lost only after 8 misses in a row; presses stay latched on
+  the Pico) -- **committed, NOT yet on the badge** (needs disk mode + `tools/deploy.sh`).
+  Play fps with the cap fell to ~22 (40 at start of the run) -- measure after the fix;
+  each poll may wait out a Pico clock-stretch.
+- **USB lessons (cost an hour):** the badge has a battery, so replugging USB does NOT
+  restart it, and a wedged badge (enumerates badly: -71 / -110 / "not accepting address",
+  or ignores Ctrl-C) survived RESET too -- only a **full power-off (USB and battery out)**
+  cleared it. The small hub `1-4.1` (Bridgesil) also dropped devices; use the 1-4.x ports.
+  Bench: badge 1-4.1.2 at the end, Pico 1-4.3. Avoid mpremote `exec` while the launcher
+  runs: twice it was followed by a wedged badge (cause unproven). To watch the game,
+  read the console only (read-only logger; nothing written to the port).
+- Unproven still: HEAD aim from the cap's IMU, double puff = pause, gates 3-9.
+
 ## STATE 2026-12-03 (late) — game on the badge with tilt; Pico installed, not yet wired
 
 - **Badge** (firmware `bw-1.29.0`, drive backed up to `backups/tufty-20261203-163016`):
@@ -42,8 +63,9 @@ C next, A back, B save.
 
 ## Next (needs the devices on the bench)
 
-1. Once the Sip-N-Puff is soldered: wire IO header pin 2 (GP18)→SDA, pin 3 (GP19)→SCL,
-   pin 7→GND to the badge's Qw/ST port (picture: `SipNPuff/docs/wiring_i2c_target_badge.png`) (no 3V3; the Stick shares the bus). Scan I2C0 after `import badgeware`: expect
+1. Deploy bunnyfeedingfrenzy 4749d21 (double-tap RESET → `tools/deploy.sh`), check no
+   "cap lost" in normal play and the fps. (Done: wired IO pin 2 (GP18)→SDA, pin 3 (GP19)→SCL,
+   pin 7→GND; picture `SipNPuff/docs/wiring_i2c_target_badge.png`) (no 3V3; the Stick shares the bus). Scan I2C0 after `import badgeware`: expect
    0x42 with 0x6A/0x23/0x76/0x51; look for `[bff] cap found at 0x42` on the badge console.
 2. Sip/puff to throw, double puff to pause, HEAD aim from the cap's IMU.
 3. Gates 3–9 of the handoff §9. HOME-to-launcher and high-score saving still to watch.

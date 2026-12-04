@@ -1,0 +1,5 @@
+{
+ "note": "sip = menu, head L/R = -/+ (held 0.8 s = big steps), down = add, up held = reset",
+ "repeat": false,
+ "held_after_ms": 800
+}

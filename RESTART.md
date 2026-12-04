@@ -1,5 +1,27 @@
 # RESTART — read this first
 
+## STATE 2026-12-04 (morning) — stock apps on the cap: built, NOT on the badge yet
+
+- Owner asked (before work): make the stock badge apps usable with the cap + sip, with a
+  config option, and mark cap-ready ones with a plus. Done off-badge in `badge_apps/`
+  (README there has the per-app review table): all 15 stock apps that take input run on
+  the cap through one layer, `badge_apps/lib/capkit.py` (head L/R/U/D = A/C/UP/DOWN,
+  sip/puff = B, double sip = recentre, puff held 2 s = HOME); Mass Storage is the one
+  left out (nothing to control). New **Cap Setup** app = the config (cap on/off, head
+  on/off, turn angle, flips, repeat, exit-puff time, live view). The launcher is patched:
+  cap navigation, a plus on each app with a `cap.json`, a plus by the battery while the
+  cap is connected. Mock-up: `badge_apps/launcher_mockup.png` (PIL, not a screenshot).
+- Tested without hardware: 17 pytest cases, capkit on unix MicroPython, every patched
+  file compiles, Cap Setup + launcher smoke-run with a fake cap (sip launches, 16 plus
+  marks). bunnyfeedingfrenzy f35554c ships `cap.json` (marker only).
+- **Next:** double-tap RESET, `badge_apps/tools/deploy_cap_apps.sh --mount
+  /media/arduino/TUFTY` (backs up the stock files to `backups/stock-before-cap-*`;
+  `--restore <dir>` undoes), and the game's `tools/deploy.sh --mount ...` for its marker;
+  eject, RESET. Then check: the plus marks, the menu by head + sip, a few apps, long-puff
+  HOME, Cap Setup. Unverified assumptions listed at the end of `badge_apps/README.md`
+  (badge.ticks per frame, pressed() container, Sense re-clocking the bus).
+- Still open from last night: play-test of the drop-out fix 4749d21 (below).
+
 ## STATE 2026-12-03 (night) — Sip-N-Puff link WORKS: owner throws carrots by sip/puff
 
 - **Cap wired and working on hardware (21:40):** IO header pin 2 (GP18)→SDA, pin 3

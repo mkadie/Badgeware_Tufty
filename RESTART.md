@@ -1,5 +1,24 @@
 # RESTART — read this first
 
+## STATE 2026-12-04 (late) — address block proposed, Tufty input reported
+
+- **Address proposal** (`Standards-For-Assistive-Devices/standards/I2C-ADDRESSES.md`):
+  block **0x64–0x67**, default 0x64 (only alternates live there on hobby buses), hardware
+  choice of the four, a soft-coded `A` command (unlock, inverse, CRC-8, armed for 10 s
+  or while the user holds an input, stored in NV, jumper / hold forces default),
+  address shown at power-up, `U` unique ID reserved for automatic assignment. 0x42–0x45
+  dropped (0x44 = SHT4x / Modulino Thermo); 0x42 stays for the cap's v1 report until it
+  moves to v2. Awaiting owner review (#5).
+- **Tufty input, from Pimoroni's docs:** buttons via `pressed/released/held/changed`
+  per frame, no fixed meanings (examples disagree); the STEM-kit **Qw/ST Pad** (TCA9555
+  at 0x21/23/25/27, d-pad, A/B/X/Y, +/−) is the documented add-on input. Reported in
+  `docs/related-standards.md`; the good parts went into OIR §9 and INTERFACES §6b
+  (Qw/ST Pad emulation candidate) and MAPPING §5.1. Gap: the tutorial's
+  `qwstpad.Gamepadhelper()` is not in the public firmware -- check on bw-1.29.0.
+- **Name:** owner's candidates "Open Input Electronic Communication Standards" or
+  "Open Input Electronic Signaling Standards" (OIR stays the I2C wire format). Not chosen.
+- BACK/AUX and long-puff-HOME owner are now low-priority research items (issue #8).
+
 ## STATE 2026-12-04 (afternoon) — Standards For Assistive Devices started
 
 - New repo **mkadie/Standards-For-Assistive-Devices** (PRIVATE until the owner says

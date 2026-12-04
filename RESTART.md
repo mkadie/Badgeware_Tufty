@@ -23,6 +23,17 @@
   the owner is soldering the Sip-N-Puff.
 - Handoff §12 Q2 (public / licence) open. `mpremote`: `~/.local/share/badgeware-venv/bin/mpremote`.
 
+## ⚠ Power: badge 3V3 and Pico USB — never both at once
+
+The plan is to solder the badge's Qw/ST **3V3** to the Pico later (after development), so
+the cap runs from the badge battery. Wired straight to the Pico's 3V3 pin (36), the badge
+3V3 and the Pico's USB must **never be connected at the same time**: the Pico's regulator
+and the badge's supply would fight and back-feed the badge. Until that solder joint exists,
+wire only GP18→SDA, GP19→SCL, GND→GND. The proper fix (badge 3V3 → BAT54 → VSYS, pin 39,
+on a JST-SH I2C target connector) is the PCB feature request
+https://github.com/mkadie/SipNPuff/issues/1. On badge power the MPX5010DP (5 V from VBUS)
+is off; that sensor is being dropped anyway -- the LPS28 does sip and puff.
+
 ## Badge controls (as built)
 
 A/C/UP/DOWN aim (hold to speed up) · B = click/throw · A+C pause · UP+DOWN recentre ·

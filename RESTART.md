@@ -1,5 +1,23 @@
 # RESTART — read this first
 
+## STATE 2026-12-04 (afternoon) — Standards For Assistive Devices started
+
+- New repo **mkadie/Standards-For-Assistive-Devices** (PRIVATE until the owner says
+  public), a submodule here at `Standards-For-Assistive-Devices/` (branch `main`).
+  It holds:
+  * `standards/OIR-I2C.md`: the Open Input Report draft 0.1, moved out of `docs/`;
+  * `docs/related-standards.md`: a survey of USB HID, HID-over-I2C, 3.5 mm switch,
+    XAC, W3C gamepad, Seesaw, ISO 13066, switch access, and the MMC OpenAT
+    joysticks / LipSync.
+- Its work plan is issues #1–#6 there: survey, gather from every repo, review into
+  draft 0.2, update all repos, owner decisions (#5), reference drivers + tester.
+  "XDA" (owner's word) is not found: ask (#1).
+- SipNPuff `i2c-target-badge` has `docs/STANDARDS.md` (rule-by-rule compliance; the cap
+  is v1, not yet OIR v2), linked from its README and protocol doc. SipNPuff issues: #2
+  (put the standards note in every Sip-N-Puff repo), #3 (feature: a lower-cost joystick
+  like the Makers Making Change OpenAT Joysticks, about $75 in materials).
+- `docs/standard-test-devices.md` lists I2C as the third standard interface.
+
 ## STATE 2026-12-04 (morning) — stock apps on the cap: DEPLOYED 12:18, not yet seen running
 
 - Owner asked (before work): make the stock badge apps usable with the cap + sip, with a

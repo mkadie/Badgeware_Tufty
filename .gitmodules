@@ -6,3 +6,7 @@
 	path = SipNPuff
 	url = https://github.com/mkadie/SipNPuff
 	branch = i2c-target-badge
+[submodule "Standards-For-Assistive-Devices"]
+	path = Standards-For-Assistive-Devices
+	url = https://github.com/mkadie/Standards-For-Assistive-Devices.git
+	branch = main

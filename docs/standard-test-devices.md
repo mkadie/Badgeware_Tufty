@@ -47,7 +47,7 @@ path exists:
 * **Switch jacks for the Xbox Adaptive Controller**: every game on that platform.
 * **I2C (Qwiic / STEMMA QT / Qw/ST), with a published report.** This is the third
   standard interface in the eco-system. Many small, affordable devices have this port
-  but no USB host. The draft standard is [i2c-input-standard.md](i2c-input-standard.md):
+  but no USB host. The draft standard is [OIR-I2C.md](../Standards-For-Assistive-Devices/standards/OIR-I2C.md):
   * one plain 8-byte read;
   * eight standard actions with one fixed mapping to keys, gamepad and buttons (UP,
     DOWN, LEFT, RIGHT, SELECT, BACK, HOME, AUX);
@@ -121,7 +121,7 @@ firmware update will remove it. The fix belongs in the device's firmware:
 
 Then every app, including ones not yet written, is accessible with no changes.
 `capkit` is under 500 lines of MicroPython, comments included. A small, documented convention is
-enough. We are drafting one: [the Open Input Report over I2C](i2c-input-standard.md). A
+enough. We are drafting one: [the Open Input Report over I2C](../Standards-For-Assistive-Devices/standards/OIR-I2C.md). A
 device sends standard actions, not sip or puff, so a host that maps the eight actions
 once works with every conforming device.
 

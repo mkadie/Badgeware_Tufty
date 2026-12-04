@@ -17,6 +17,12 @@
   (put the standards note in every Sip-N-Puff repo), #3 (feature: a lower-cost joystick
   like the Makers Making Change OpenAT Joysticks, about $75 in materials).
 - `docs/standard-test-devices.md` lists I2C as the third standard interface.
+- Owner decisions (2026-12-04 evening): stays **private** until a quick review, then goes
+  public **together with the push / merge of all affected repos**. "XDA" = **XAC**.
+  Licence for the text = **CC BY-SA 4.0** (`LICENSE.md`). Gamepads added by position
+  (south / east / west / north), with IP notes and questions for a lawyer in
+  `docs/gamepads-and-ip.md` (issue #7). Open: patent pledge (CC BY-SA does not cover
+  patents), code licence, address, BACK/AUX, HOME owner (#5).
 
 ## STATE 2026-12-04 (morning) — stock apps on the cap: DEPLOYED 12:18, not yet seen running
 

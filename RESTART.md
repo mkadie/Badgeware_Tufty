@@ -1,6 +1,6 @@
 # RESTART — read this first
 
-## STATE 2026-12-04 (morning) — stock apps on the cap: built, NOT on the badge yet
+## STATE 2026-12-04 (morning) — stock apps on the cap: DEPLOYED 12:18, not yet seen running
 
 - Owner asked (before work): make the stock badge apps usable with the cap + sip, with a
   config option, and mark cap-ready ones with a plus. Done off-badge in `badge_apps/`
@@ -14,7 +14,11 @@
 - Tested without hardware: 17 pytest cases, capkit on unix MicroPython, every patched
   file compiles, Cap Setup + launcher smoke-run with a fake cap (sip launches, 16 plus
   marks). bunnyfeedingfrenzy f35554c ships `cap.json` (marker only).
-- **Next:** double-tap RESET, `badge_apps/tools/deploy_cap_apps.sh --mount
+- **Deployed 12:18** (badge was in disk mode since 05:58): full drive backup
+  `backups/tufty-20261204-121809`, stock files `backups/stock-before-cap-20261204-121812`,
+  game re-deployed for its marker; files verified byte for byte, drive ejected. **Needs
+  RESET**, then the hardware checks below.
+- (How it was deployed:) double-tap RESET, `badge_apps/tools/deploy_cap_apps.sh --mount
   /media/arduino/TUFTY` (backs up the stock files to `backups/stock-before-cap-*`;
   `--restore <dir>` undoes), and the game's `tools/deploy.sh --mount ...` for its marker;
   eject, RESET. Then check: the plus marks, the menu by head + sip, a few apps, long-puff

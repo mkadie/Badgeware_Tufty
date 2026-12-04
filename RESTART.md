@@ -18,6 +18,11 @@
 - **Name decided:** the family is the **Open Input Electronic Signaling Standards**
   (repo name unchanged; OIR stays the I2C wire format's name).
 - BACK/AUX and long-puff-HOME owner are now low-priority research items (issue #8).
+- **Description + matching proposed** (`standards/DESCRIPTOR.md`): the OIR info block
+  is the 16-byte core description; optional full description as skippable records
+  (name, profiles, gesture labels like "sip", pointer, feedback, IDs) via `D` + offset on
+  I2C, HID feature reports, serial `?`; hosts match by capability profile (one switch …
+  full, pointer, keys), never by name. Awaiting owner review.
 
 ## STATE 2026-12-04 (afternoon) — Standards For Assistive Devices started
 

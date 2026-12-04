@@ -1,24 +1,21 @@
 # RESTART — read this first
 
-## STATE 2026-12-03 (afternoon) — both sides built and tested off-device; not yet on hardware
+## STATE 2026-12-03 (evening) — the game runs on the badge; Pico not yet installed
 
-- **bunnyfeedingfrenzy `badgeware-port`** (a2e55c7): the Tufty port is written.
-  `badge/` is the app folder (`/system/apps/bunny_feeding_frenzy`): BadgewareBackend over
-  the real Badgeware builtins (read from pimoroni/tufty2350 + badgeware-docs, not guessed),
-  KeyAim, tilt from the Multi-Sensor Stick, HEAD aim + sip/puff clicks from the cap,
-  letter picker for initials, baked sprite sheet. Shared files changed only for
-  MicroPython (paths via `_compat.py`, data in `/state/bunny_*.json`, no `math.hypot`)
-  and to let the backend supply wording and aim/fire choices.
-  - Tested: `python tools/badge_sim.py` (PIL stand-in, screenshots in tools/sim_out/),
-    `micropython tools/mpy_smoke.py` (whole tour under **real MicroPython 1.26** with
-    no-op drawing: every screen, all aim/fire modes, scores and settings saved), desktop
-    build still runs.
-  - **Not tested:** the real Badgeware drawing calls, fonts, frame rate, the I2C bus.
-- **SipNPuff `i2c-target-badge`** (75701f5): adds `tools/deploy_pico.sh` (backs up the
-  CIRCUITPY drive, copies modules, sets `output_mode = i2c_target` in the device's own
-  config.txt). 13 tests pass. **Not run on the Pico.**
-- Handoff §12 Q1 answered (cap = Pico, CircuitPython 10.2.0). Q2 (public / licence) open.
-- `mpremote` is installed at `~/.local/share/badgeware-venv/bin/mpremote`.
+- **Badge:** firmware `bw-1.29.0`. Drive backed up to `backups/tufty-20261203-163016`.
+  Bunny Feeding Frenzy installed in `apps/bunny_feeding_frenzy`, launches from the menu,
+  and the owner confirmed it looks right (2026-12-03). Measured at 320x240: title 29 fps,
+  play 44 fps. Step-0 results are in the handoff §6.
+- **Bug found on hardware and fixed** (bunnyfeedingfrenzy f1b7ba1): `badge.mode()` replaces
+  the `screen` builtin, so the backend must read `screen` after the mode switch.
+  `/system` is read-only over mpremote: install by disk mode (double-tap RESET) +
+  `tools/deploy.sh`. `screenshot.save('/state/x.bmp')` grabs the real frame (~4 s).
+- **Not checked yet:** tilt (no Multi-Sensor Stick plugged in: I2C0 scan shows only
+  0x51), the cap link, HOME back to the launcher, high-score saving on the badge.
+- **SipNPuff `i2c-target-badge`** (75701f5): `tools/deploy_pico.sh` ready. **Not run on
+  the Pico yet.**
+- Handoff §12 Q2 (public / licence) open. `mpremote` is at
+  `~/.local/share/badgeware-venv/bin/mpremote`.
 
 ## Badge controls (as built)
 
@@ -28,14 +25,11 @@ C next, A back, B save.
 
 ## Next (needs the devices on the bench)
 
-1. Badge: back up the drive (disk mode, double-tap RESET), then handoff §6 step 0 via
-   mpremote: firmware version, `help('modules')`, buttons, I2C scan, IMU, fps. Record in
-   the handoff.
-2. `bunnyfeedingfrenzy/tools/deploy.sh` (disk mode) or `--mpremote`; launch from the menu;
-   watch `[bff] N fps` on the REPL. Under 20 fps: try `BadgewareBackend(lores=True)`.
-3. Pico: `SipNPuff/tools/deploy_pico.sh`; wire GP18→SDA, GP19→SCL, GND→GND (no 3V3);
-   look for 0x42 in the badge's scan and `[bff] cap found at 0x42` on the REPL.
-4. Gates 3–9 of the handoff §9.
+1. Pico: plug into USB, `SipNPuff/tools/deploy_pico.sh` (backs up CIRCUITPY first);
+   wire GP18→SDA, GP19→SCL, GND→GND to the badge's Qw/ST port (no 3V3); look for 0x42
+   in the badge's I2C0 scan and `[bff] cap found at 0x42` on the badge console.
+2. Plug in the Multi-Sensor Stick; check 0x6A in the scan and the tilt axes.
+3. Gates 3–9 of the handoff §9.
 
 ## On the Ventuno
 

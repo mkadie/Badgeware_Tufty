@@ -9,7 +9,7 @@
 - **Drop-outs:** the cap missed ~1 poll in 80 (Pico busy with sensors / screen / log
   line), and one miss dropped the link for 1 s (19 "cap lost" in 2 min). Fixed in
   bunnyfeedingfrenzy 4749d21 (lost only after 8 misses in a row; presses stay latched on
-  the Pico) -- **committed, NOT yet on the badge** (needs disk mode + `tools/deploy.sh`).
+  the Pico) -- **deployed to the badge 22:06, NOT yet play-tested** (owner went to bed).
   Play fps with the cap fell to ~22 (40 at start of the run) -- measure after the fix;
   each poll may wait out a Pico clock-stretch.
 - **USB lessons (cost an hour):** the badge has a battery, so replugging USB does NOT
@@ -63,8 +63,9 @@ C next, A back, B save.
 
 ## Next (needs the devices on the bench)
 
-1. Deploy bunnyfeedingfrenzy 4749d21 (double-tap RESET → `tools/deploy.sh`), check no
-   "cap lost" in normal play and the fps. (Done: wired IO pin 2 (GP18)→SDA, pin 3 (GP19)→SCL,
+1. Play-test the deployed 4749d21: reset, launch, a few minutes of sip/puff (+ double puff,
+   HEAD aim) while a read-only logger records the console -- expect no "cap lost";
+   compare fps with the ~22 seen before the fix. (Done: wired IO pin 2 (GP18)→SDA, pin 3 (GP19)→SCL,
    pin 7→GND; picture `SipNPuff/docs/wiring_i2c_target_badge.png`) (no 3V3; the Stick shares the bus). Scan I2C0 after `import badgeware`: expect
    0x42 with 0x6A/0x23/0x76/0x51; look for `[bff] cap found at 0x42` on the badge console.
 2. Sip/puff to throw, double puff to pause, HEAD aim from the cap's IMU.

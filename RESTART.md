@@ -15,8 +15,8 @@
   `docs/related-standards.md`; the good parts went into OIR §9 and INTERFACES §6b
   (Qw/ST Pad emulation candidate) and MAPPING §5.1. Gap: the tutorial's
   `qwstpad.Gamepadhelper()` is not in the public firmware -- check on bw-1.29.0.
-- **Name:** owner's candidates "Open Input Electronic Communication Standards" or
-  "Open Input Electronic Signaling Standards" (OIR stays the I2C wire format). Not chosen.
+- **Name decided:** the family is the **Open Input Electronic Signaling Standards**
+  (repo name unchanged; OIR stays the I2C wire format's name).
 - BACK/AUX and long-puff-HOME owner are now low-priority research items (issue #8).
 
 ## STATE 2026-12-04 (afternoon) — Standards For Assistive Devices started

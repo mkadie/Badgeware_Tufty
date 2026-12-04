@@ -23,6 +23,15 @@
   (south / east / west / north), with IP notes and questions for a lawyer in
   `docs/gamepads-and-ip.md` (issue #7). Open: patent pledge (CC BY-SA does not cover
   patents), code licence, address, BACK/AUX, HOME owner (#5).
+- Later (2026-12-04 night): two core documents in the standards repo:
+  * `standards/INTERFACES.md`: how devices connect;
+  * `standards/MAPPING.md`: what each input means. **USB HID usages are the baseline**,
+    with crosswalks to OS key codes, gamepads by position, the XAC, and console labels.
+    Restricted systems are mapped for reference only.
+
+  `PATENTS.md` holds the royalty-free contributor pledge, with a note on international
+  law. OIR-I2C.md now defers to MAPPING. IP reasoning is in `docs/ip-notes.md`.
+  Still open: the code licence, the default address, BACK/AUX, and who owns HOME.
 
 ## STATE 2026-12-04 (morning) — stock apps on the cap: DEPLOYED 12:18, not yet seen running
 

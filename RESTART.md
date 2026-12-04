@@ -42,8 +42,8 @@ C next, A back, B save.
 
 ## Next (needs the devices on the bench)
 
-1. Once the Sip-N-Puff is soldered: wire Pico GP18→SDA, GP19→SCL, GND→GND to the badge's
-   Qw/ST port (no 3V3; the Stick shares the bus). Scan I2C0 after `import badgeware`: expect
+1. Once the Sip-N-Puff is soldered: wire IO header pin 2 (GP18)→SDA, pin 3 (GP19)→SCL,
+   pin 7→GND to the badge's Qw/ST port (picture: `SipNPuff/docs/wiring_i2c_target_badge.png`) (no 3V3; the Stick shares the bus). Scan I2C0 after `import badgeware`: expect
    0x42 with 0x6A/0x23/0x76/0x51; look for `[bff] cap found at 0x42` on the badge console.
 2. Sip/puff to throw, double puff to pause, HEAD aim from the cap's IMU.
 3. Gates 3–9 of the handoff §9. HOME-to-launcher and high-score saving still to watch.

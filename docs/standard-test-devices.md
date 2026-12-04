@@ -45,6 +45,14 @@ path exists:
 * **USB HID mouse / keyboard**: any computer, tablet or phone that accepts a USB
   keyboard.
 * **Switch jacks for the Xbox Adaptive Controller**: every game on that platform.
+* **I2C (Qwiic / STEMMA QT / Qw/ST), with a published report.** This is the third
+  standard interface in the eco-system. Many small, affordable devices have this port
+  but no USB host. The draft standard is [i2c-input-standard.md](i2c-input-standard.md):
+  * one plain 8-byte read;
+  * eight standard actions with one fixed mapping to keys, gamepad and buttons (UP,
+    DOWN, LEFT, RIGHT, SELECT, BACK, HOME, AUX);
+  * optional X/Y pointing;
+  * optional typed keys as USB HID codes.
 
 That is what "open" should mean for an input device. The host's operating system turns
 the device into standard events, and *every* application gets them without knowing the
@@ -112,8 +120,10 @@ firmware update will remove it. The fix belongs in the device's firmware:
 > input events and merge them with its own buttons, before any app sees them.**
 
 Then every app, including ones not yet written, is accessible with no changes.
-`capkit` is under 500 lines of MicroPython, comments included. A small, documented convention would be
-enough, such as "a button report at a known I2C address".
+`capkit` is under 500 lines of MicroPython, comments included. A small, documented convention is
+enough. We are drafting one: [the Open Input Report over I2C](i2c-input-standard.md). A
+device sends standard actions, not sip or puff, so a host that maps the eight actions
+once works with every conforming device.
 
 This is the test any affordable device can be put through:
 

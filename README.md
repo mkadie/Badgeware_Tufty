@@ -15,6 +15,7 @@ Contest: Printables "Pimoroni Badgeware Cyberdecks" —
 | `bunnyfeedingfrenzy/` | the game ([mkadie/bunnyfeedingfrenzy](https://github.com/mkadie/bunnyfeedingfrenzy)); the badge port lives on its branch. **Start with `claude_tufty_handoff.md` there.** | `badgeware-port` |
 | `SipNPuff/` | the cap device firmware ([mkadie/SipNPuff](https://github.com/mkadie/SipNPuff)): `output_mode = i2c_target` serves the 8-byte report; `host/micropython/sipnpuff_badge.py` is the badge's driver | `i2c-target-badge` |
 | `badge_apps/` | the badge's stock apps made cap-ready (`capkit`, plus marks, Cap Setup) | |
+| `docs/i2c-input-standard.md` | **draft standard**: the Open Input Report over I2C (actions, direction mapping, keys) | |
 | `docs/standard-test-devices.md` | **why**: standard, affordable devices as test beds for assistive input | |
 | `RESTART.md` | where things stand, what is next | |
 | `CLAUDE.md` | rules for working in this tree | |

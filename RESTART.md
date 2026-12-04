@@ -1,35 +1,41 @@
 # RESTART — read this first
 
-## STATE 2026-12-03 (evening) — the game runs on the badge; Pico not yet installed
+## STATE 2026-12-03 (late) — game on the badge with tilt; Pico installed, not yet wired
 
-- **Badge:** firmware `bw-1.29.0`. Drive backed up to `backups/tufty-20261203-163016`.
-  Bunny Feeding Frenzy installed in `apps/bunny_feeding_frenzy`, launches from the menu,
-  and the owner confirmed it looks right (2026-12-03). Measured at 320x240: title 29 fps,
-  play 44 fps. Step-0 results are in the handoff §6.
-- **Bug found on hardware and fixed** (bunnyfeedingfrenzy f1b7ba1): `badge.mode()` replaces
-  the `screen` builtin, so the backend must read `screen` after the mode switch.
-  `/system` is read-only over mpremote: install by disk mode (double-tap RESET) +
-  `tools/deploy.sh`. `screenshot.save('/state/x.bmp')` grabs the real frame (~4 s).
-- **Not checked yet:** tilt (no Multi-Sensor Stick plugged in: I2C0 scan shows only
-  0x51), the cap link, HOME back to the launcher, high-score saving on the badge.
-- **SipNPuff `i2c-target-badge`** (75701f5): `tools/deploy_pico.sh` ready. **Not run on
-  the Pico yet.**
-- Handoff §12 Q2 (public / licence) open. `mpremote` is at
-  `~/.local/share/badgeware-venv/bin/mpremote`.
+- **Badge** (firmware `bw-1.29.0`, drive backed up to `backups/tufty-20261203-163016`):
+  Bunny Feeding Frenzy installed and confirmed by the owner on hardware: picture right,
+  TILT aims right with the Multi-Sensor Stick, AIM FLIP L/R + U/D toggles work and are
+  remembered. Measured at 320x240: title 29 fps, play 44 fps.
+- Added after owner feedback (bunnyfeedingfrenzy b9f99c7), checked by on-badge screenshots
+  (`backups/badge-screens-20261203.png`): QUIT button on the title, credits/ticker thank
+  "My 3 Amazing Daughters: Angel, Nova, and Aryana" + "GET YOUR NAME IN THE NEXT VERSION -
+  DONATE! TSSFAA.com" (replaces the placeholder sponsors everywhere), badge default
+  difficulty 1 (Easy). The badge's saved settings were wiped by a bad on-device write
+  (unclosed file) -- the owner must re-pick TILT/flips.
+- **Hardware facts learned:** `badge.mode()` replaces the `screen` builtin; the Qw/ST port
+  is live only after `import badgeware`; Stick at 0x6A, ~16400 LSB/g, +Y = left tilt
+  (negated in `aim_imu.py`); `/system` read-only over mpremote (install by disk mode +
+  `tools/deploy.sh`); `screenshot.save('/state/x.bmp')` grabs the real frame (~4 s).
+  On device always `with open(...)` before renaming a file.
+- **Pico** (Pico 2, CircuitPython 10.2.0): `SipNPuff/tools/deploy_pico.sh` run, drive backed
+  up to `backups/circuitpy-20261203-170131`, now `output_mode = i2c_target` (was `mouse`);
+  boots clean, "I2CTarget: 0x42 on SDA=GP18 SCL=GP19". **Not wired to the badge yet** --
+  the owner is soldering the Sip-N-Puff.
+- Handoff §12 Q2 (public / licence) open. `mpremote`: `~/.local/share/badgeware-venv/bin/mpremote`.
 
 ## Badge controls (as built)
 
 A/C/UP/DOWN aim (hold to speed up) · B = click/throw · A+C pause · UP+DOWN recentre ·
-HOME = launcher. Cap: sip or puff = B, double puff = pause. Name entry: UP/DOWN letter,
+HOME or title QUIT = launcher. Cap: sip or puff = B, double puff = pause. Name entry: UP/DOWN letter,
 C next, A back, B save.
 
 ## Next (needs the devices on the bench)
 
-1. Pico: plug into USB, `SipNPuff/tools/deploy_pico.sh` (backs up CIRCUITPY first);
-   wire GP18→SDA, GP19→SCL, GND→GND to the badge's Qw/ST port (no 3V3); look for 0x42
-   in the badge's I2C0 scan and `[bff] cap found at 0x42` on the badge console.
-2. Plug in the Multi-Sensor Stick; check 0x6A in the scan and the tilt axes.
-3. Gates 3–9 of the handoff §9.
+1. Once the Sip-N-Puff is soldered: wire Pico GP18→SDA, GP19→SCL, GND→GND to the badge's
+   Qw/ST port (no 3V3; the Stick shares the bus). Scan I2C0 after `import badgeware`: expect
+   0x42 with 0x6A/0x23/0x76/0x51; look for `[bff] cap found at 0x42` on the badge console.
+2. Sip/puff to throw, double puff to pause, HEAD aim from the cap's IMU.
+3. Gates 3–9 of the handoff §9. HOME-to-launcher and high-score saving still to watch.
 
 ## On the Ventuno
 

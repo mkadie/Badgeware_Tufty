@@ -21,6 +21,16 @@
   → badge `cap lost` then `cap found at 0x64`. Put back to 0x42 (report v1 belongs at 0x42;
   config identical to `backups/cap-config-20261204-212821.txt`) → `cap found at 0x42`.
   No badge reset needed either way: capkit retries once a second.
+- **Cap quirk (21:29–21:32), cause unknown:** after the soft reloads that changed the
+  address (0x42→0x64→0x42; editing config.txt auto-reloads, possibly twice because of the
+  temp-file write), the badge kept flapping `cap lost` / `cap found at 0x66` while the cap
+  printed `I2CTarget: 0x42` and its uptime kept counting. A **hard reset** of the Pico
+  (REPL `microcontroller.reset()`, or replug) → `cap found at 0x42`, nothing at 0x66; a plain
+  Ctrl-D soft reload at an unchanged address → `cap found at 0x42` too. So it was the cap
+  answering at the wrong address, not another chip. To change the cap's address, edit
+  config.txt and then **hard-reset the Pico**. Worth a look in the cap firmware
+  (`i2c_target_output.py`: deinit/reset the I2C peripheral before I2CTarget) and for
+  OIR-I2C §3 (a device must apply a new address cleanly, or ask for a power cycle).
 - Still to do on hardware: the morning cap-app checks (plus marks, menu by head and sip,
   apps, long-puff HOME, Cap Setup); play-test of 4749d21.
 

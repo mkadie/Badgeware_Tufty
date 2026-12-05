@@ -1,6 +1,26 @@
 # RESTART — read this first
 
-## STATE 2026-12-04 (night) — hosts look for the cap at 0x64–0x67 too: NOT deployed
+## STATE 2026-12-04 (bench, 20:30) — scan DEPLOYED; capkit fixed; `cap found at 0x42` seen
+
+- Deployed the 0x64–0x67 scan (capkit, cap apps, game; both driver copies have `ADDRS`).
+- **First run showed a capkit bug:** every cap app printed `[capkit] not loaded: 'module'
+  object has no attribute 'badge'`. Badgeware does `builtins.badge = Badge()`; on
+  MicroPython that lands in the builtins *override dict*, which a bare name sees but
+  `getattr(builtins, name)` does not. The same lookup made `BUTTON_*` fall back to strings
+  (head turns would have pressed nothing). Fixed in a6e286c (`eval(name, {})`); the unix
+  smoke test now lets `install()` find the badge and uses non-string button values (the
+  old capkit fails it with the badge's exact error). Redeployed 20:31.
+- After the fix: no load error; console shows `[capkit] cap lost` / `[capkit] cap found at
+  0x42` across a Pico replug, so the scan finds today's cap. (A `cap found` printed in the
+  first second after boot can be missed by a logger that opens the port late.)
+- Logger used: a read-only pyserial reader (scratchpad `badge_log.py`; opens the Tufty's
+  by-id port, never writes). The smoke test needs a FULL badge backup as its 2nd argument
+  (`backups/tufty-20261204-121809`), not a `stock-before-cap-*` one (no `menu/ui.py`).
+- Still to do on hardware: cap at 0x64 (`i2c_target_address = 0x64` in the cap's
+  config.txt line 393) → expect `cap found at 0x64`; the morning cap-app checks (plus
+  marks, menu by head and sip, apps, long-puff HOME, Cap Setup); play-test of 4749d21.
+
+## STATE 2026-12-04 (night) — hosts look for the cap at 0x64–0x67 too (deployed 20:30, see above)
 
 - Driver `sipnpuff_badge.py` 1.1 (SipNPuff 63becdc): with no address it reads 0x64,
   0x65, 0x66, 0x67, then 0x42, only while nothing answers; keeps the finding read as
@@ -156,12 +176,9 @@ C next, A back, B save.
 
 ## Next (needs the devices on the bench)
 
-0. **First thing next bench session (owner OK 2026-12-04):** deploy the 0x64–0x67 scan.
-   Double-tap RESET (disk mode), `badge_apps/tools/deploy_cap_apps.sh --mount /media/arduino/TUFTY`
-   and the game's `tools/deploy.sh --mount /media/arduino/TUFTY` (both copy driver 1.1), eject,
-   RESET. Expect `cap found at 0x42` on the console; then, with the cap's
-   `i2c_target_address` set to 0x64, `cap found at 0x64`. Do the cap-apps checks from the
-   morning list at the same time.
+0. Scan deployed and `cap found at 0x42` seen (2026-12-04 20:45). Left: set the cap's
+   `i2c_target_address = 0x64` and expect `cap found at 0x64`; then the cap-apps checks from
+   the morning list (plus marks, menu by head and sip, apps, long-puff HOME, Cap Setup).
 1. Play-test the deployed 4749d21: reset, launch, a few minutes of sip/puff (+ double puff,
    HEAD aim) while a read-only logger records the console -- expect no "cap lost";
    compare fps with the ~22 seen before the fix. (Done: wired IO pin 2 (GP18)→SDA, pin 3 (GP19)→SCL,

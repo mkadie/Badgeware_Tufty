@@ -1,5 +1,31 @@
 # RESTART — read this first
 
+## STATE 2026-12-05 (bench, 04:20–04:55 UTC) — cap apps work by head + sip; three fixes
+
+- **Owner checks passed:** plus marks all there; head moves the menu; sip opened Clock;
+  after the fixes below both head directions are right and 2x sensitivity "feels right".
+  Game: `[bff] cap found at 0x42` (game's driver copy finds the cap too), 20–29 fps.
+- **Cap axes fixed (SipNPuff 4e2083a, on the Pico 04:43):** both directions were reversed
+  and a nod barely moved Y. The cap's config.txt has `imu_fusion_x_axis = -yaw`,
+  `imu_fusion_y_axis = -roll` (tuned on the unmerged `rubber_chicken` branch, a667505) but
+  i2c-target-badge ignored them (absolute pose = +yaw / pitch). Now honoured; boot log
+  prints `Pointing: absolute x=-yaw y=-roll`. Old cap files: `backups/cap-src-20261205-044342`.
+- **Sensitivity:** cap `i2c_target_xy_range_deg = 15` (was 30; device config only, repo
+  default still 30) → 2x in the game and the menu. capkit still assumes 30
+  (`xy_range_deg`), so its degrees (Cap Setup live view, `on_deg`) read 2x the real angle.
+  Follow-up: capkit should learn the range from the cap.
+- **Zero pose matters:** the cap zeroes at boot. Hard-resetting it off the head made every
+  read "turned far right" and the menu froze: capkit waits for a neutral read before
+  arming and, unarmed, ignores the double-sip recentre (deadlock). Workaround used: cap
+  on, look at the badge, then hard-reset the Pico. **Fix 80255c5** (capkit): head still
+  off-centre 2 s after app start → recentre, arm on the next neutral read. NOT yet on the
+  badge (copies on the next double-tap; waiter script was running).
+- **Game (a886e91, deployed 04:49):** aims by HEAD by default while the cap is connected
+  (`mode_cap` setting, separate from the no-cap `mode`). Not yet seen on hardware.
+- Open: game drop-outs `cap lost (errors N)` ×5 in ~20 min while playing (outright read
+  failures, not frozen; maybe cable movement); leaving the game with HOME took 59–83 s to
+  come back (an app launch takes ~2 s). Checks left: a few apps, long-puff HOME, Cap Setup.
+
 ## STATE 2026-12-04 (bench, 20:30) — scan DEPLOYED; capkit fixed; cap found at 0x42 AND 0x64
 
 - Deployed the 0x64–0x67 scan (capkit, cap apps, game; both driver copies have `ADDRS`).
@@ -190,9 +216,10 @@ C next, A back, B save.
 
 ## Next (needs the devices on the bench)
 
-0. DONE 2026-12-04: scan deployed; badge found the cap at 0x42 and, with the cap moved,
-   at 0x64. Left: the cap-apps checks from the morning list (plus marks, menu by head and
-   sip, apps, long-puff HOME, Cap Setup).
+0. Scan, axes and sensitivity done (2026-12-05 04:55). Left: deploy capkit 80255c5 (double-tap,
+   `badge_apps/tools/deploy_cap_apps.sh --mount /media/arduino/TUFTY`), then check a few apps,
+   long-puff HOME, Cap Setup; see the game start in HEAD aim; look at the slow return from
+   the game and the play-time drop-outs.
 1. Play-test the deployed 4749d21: reset, launch, a few minutes of sip/puff (+ double puff,
    HEAD aim) while a read-only logger records the console -- expect no "cap lost";
    compare fps with the ~22 seen before the fix. (Done: wired IO pin 2 (GP18)→SDA, pin 3 (GP19)→SCL,

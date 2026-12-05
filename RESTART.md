@@ -156,6 +156,12 @@ C next, A back, B save.
 
 ## Next (needs the devices on the bench)
 
+0. **First thing next bench session (owner OK 2026-12-04):** deploy the 0x64–0x67 scan.
+   Double-tap RESET (disk mode), `badge_apps/tools/deploy_cap_apps.sh --mount /media/arduino/TUFTY`
+   and the game's `tools/deploy.sh --mount /media/arduino/TUFTY` (both copy driver 1.1), eject,
+   RESET. Expect `cap found at 0x42` on the console; then, with the cap's
+   `i2c_target_address` set to 0x64, `cap found at 0x64`. Do the cap-apps checks from the
+   morning list at the same time.
 1. Play-test the deployed 4749d21: reset, launch, a few minutes of sip/puff (+ double puff,
    HEAD aim) while a read-only logger records the console -- expect no "cap lost";
    compare fps with the ~22 seen before the fix. (Done: wired IO pin 2 (GP18)→SDA, pin 3 (GP19)→SCL,

@@ -65,6 +65,7 @@ LIB_DIR = "/system/lib"
 SDA_PIN, SCL_PIN, FREQ, TIMEOUT_US = 4, 5, 100_000, 50_000
 RETRY_MS = 1000
 LOST_AFTER = 8          # consecutive failed reads before the cap counts as lost
+ARM_WAIT_MS = 2000      # head still off-centre this long after an app starts: recentre
 
 SIP, PUFF, DOUBLE_SIP, DOUBLE_PUFF = 0x01, 0x02, 0x04, 0x08
 
@@ -197,6 +198,7 @@ class CapBadge:
         self._pend_r = set()     # releases due next frame
         self._puff_since = None
         self._armed = False
+        self._arm_since = None
 
     # -- setup -----------------------------------------------------------
     def configure(self, app_dir=None, force=False, **over):
@@ -226,6 +228,7 @@ class CapBadge:
         self._pend_r = set()
         self._puff_since = None
         self._armed = False
+        self._arm_since = None
         self._x.state = 0
         self._y.state = 0
         self._frame = None
@@ -304,6 +307,7 @@ class CapBadge:
         self._rep = {}
         self._puff_since = None
         self._armed = False
+        self._arm_since = None
 
     def _from_report(self, r, now):
         cfg = self.cfg
@@ -317,8 +321,23 @@ class CapBadge:
             self._x.state = self._y.state = 0
         if not self._armed:
             # wait for a neutral cap; drop whatever was latched before this app
-            if held & (SIP | PUFF) or dx or dy:
+            if held & (SIP | PUFF):
                 return
+            if dx or dy:
+                # A head that stays off-centre (a stale zero pose, or the cap put on
+                # after it started) would never read neutral, and this wait would
+                # also swallow the double-sip recentre: a deadlock seen on the badge
+                # 2026-12-04. After ARM_WAIT_MS, take this pose as the centre.
+                # Arming still waits for the neutral read that follows (the cap
+                # applies a recentre a frame or two later).
+                if self._arm_since is None:
+                    self._arm_since = now
+                elif time.ticks_diff(now, self._arm_since) >= ARM_WAIT_MS:
+                    _log("head off-centre at start: recentred")
+                    self.recenter()
+                    self._arm_since = now
+                return
+            self._arm_since = None
             self._armed = True
             return
         # gestures

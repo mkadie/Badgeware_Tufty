@@ -291,3 +291,28 @@ def test_link_finds_the_cap_at_a_block_address_then_at_0x42(monkeypatch):
         assert link.poll(0) is not None
         assert logs[-1] == "cap found at 0x%02X" % at
         assert set(bus.reads) <= {0x64, 0x65, 0x66, 0x67, 0x42}
+
+
+def test_head_stuck_off_centre_recentres_then_arms(monkeypatch):
+    """Bench 2026-12-04: the cap's zero pose was taken off the head, so every read
+    said 'turned far right'; the kit never armed and nothing on the menu moved."""
+    clk = Clock()
+    monkeypatch.setattr(capkit, "time", clk)
+    monkeypatch.setattr(capkit, "_kit", None)
+    monkeypatch.setattr(capkit, "load_user", lambda: {k: capkit.DEFAULTS[k] for k in capkit.USER_KEYS})
+    bd, link = FakeBadge(), FakeLink()
+    kit = capkit.install(None, real=bd, link=link)
+
+    def frame(x):
+        clk.t += 50; bd.ticks = clk.t; link.next = rep(x=x)
+        return kit.pressed("BUTTON_C")
+
+    for _ in range(int(capkit.ARM_WAIT_MS / 50) - 1):    # off-centre: wait, no presses
+        assert not frame(29.0)
+    assert link.recentred == 0
+    assert not frame(29.0) and not frame(29.0)          # ARM_WAIT_MS passed: recentre sent
+    assert link.recentred == 1
+    assert not frame(29.0)                              # cap not caught up yet: still waiting
+    assert not frame(0.0)                               # neutral read arms it
+    assert frame(25.0)                                  # head right now works
+    assert link.recentred == 1

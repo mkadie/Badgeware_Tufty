@@ -17,10 +17,11 @@ Settings, in order of precedence:
   2. the app's own cap.json (mapping quirks: diagonals, repeat, held_after_ms, sip/puff);
   3. DEFAULTS below.
 
-The cap is the SipNPuff Pico at 0x42 on the Qw/ST port (I2C0, GP4/GP5), read
-through sipnpuff_badge.py (copied next to this file).  It is polled at most
-every "poll_ms"; while it is absent it is retried once a second, so a badge
-without a cap pays one NACK a second.  A press is never lost between polls: the
+The cap is the SipNPuff Pico on the Qw/ST port (I2C0, GP4/GP5), read through
+sipnpuff_badge.py (copied next to this file), which looks for it at the standard
+block 0x64-0x67 and then at 0x42 (today's cap).  It is polled at most every
+"poll_ms"; while it is absent it is retried once a second, so a badge without a
+cap pays five NACKs a second.  A press is never lost between polls: the
 Pico latches it until a read completes.  Head events are on/off with hysteresis
 (on past on_deg, off under on_deg * 0.6); a held direction auto-repeats its
 press after repeat_delay_ms every repeat_ms (repeat_ms 0 = off).
@@ -55,7 +56,7 @@ DEFAULTS = {
     "recenter": "double_sip",
     "home": True,           # the long-puff HOME gesture (off in the launcher)
     # link
-    "addr": 0x42,
+    "addr": None,           # None: search 0x64-0x67 (the standard block), then 0x42 (today's cap)
     "poll_ms": 40,
     "xy_range_deg": 30,     # must match the Pico's i2c_target_xy_range_deg
 }
@@ -142,7 +143,7 @@ class _Link:
                 _log("cap lost")
             self._next_try = time.ticks_add(now, RETRY_MS)
         elif self.last is None:
-            _log("cap found at 0x%02X" % self.addr)
+            _log("cap found at 0x%02X" % self.snp.addr)
         self._misses = 0
         self.last = r
         return r

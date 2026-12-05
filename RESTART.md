@@ -1,5 +1,15 @@
 # RESTART — read this first
 
+## STATE 2026-12-04 (night) — hosts look for the cap at 0x64–0x67 too: NOT deployed
+
+- Driver `sipnpuff_badge.py` 1.1 (SipNPuff 63becdc): with no address it reads 0x64,
+  0x65, 0x66, 0x67, then 0x42, only while nothing answers; keeps the finding read as
+  the report. capkit (`addr: None`) and the game (`CapLink()`) use it. Tests: SipNPuff
+  17, capkit 18, unix MicroPython capkit + smoke + driver, desktop game starts.
+- **Not on the badge yet**: needs disk mode, `badge_apps/tools/deploy_cap_apps.sh` and
+  the game's `tools/deploy.sh` (both copy the driver). The cap itself is unchanged
+  (0x42, report v1); setting its `i2c_target_address` to 0x64 should now also work.
+
 ## STATE 2026-12-04 (late) — address block proposed, Tufty input reported
 
 - **Address proposal** (`Standards-For-Assistive-Devices/standards/I2C-ADDRESSES.md`):

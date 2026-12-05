@@ -266,3 +266,28 @@ def test_shipped_cap_json_files_are_valid():
                 assert d.get(k, "B") in ("A", "B", "C", "UP", "DOWN")
             n += 1
     assert n >= 15
+
+
+def test_link_finds_the_cap_at_a_block_address_then_at_0x42(monkeypatch):
+    """The real driver inside _Link: no address configured, so it searches."""
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "SipNPuff", "host", "micropython"))
+    monkeypatch.setattr(capkit, "time", Clock())
+    logs = []
+    monkeypatch.setattr(capkit, "_log", logs.append)
+
+    class Bus:
+        def __init__(self, at):
+            self.at, self.reads = at, []
+
+        def readfrom_into(self, addr, buf):
+            self.reads.append(addr)
+            if addr != self.at:
+                raise OSError(5, "ENXIO")
+            buf[:] = bytes([0x11, 0, 0, 0, 0, 0, 0, 0])   # report version 1, counter 1
+
+    for at in (0x65, 0x42):
+        bus = Bus(at)
+        link = capkit._Link(capkit.DEFAULTS["addr"], i2c=bus)
+        assert link.poll(0) is not None
+        assert logs[-1] == "cap found at 0x%02X" % at
+        assert set(bus.reads) <= {0x64, 0x65, 0x66, 0x67, 0x42}

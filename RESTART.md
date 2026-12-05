@@ -1,6 +1,6 @@
 # RESTART — read this first
 
-## STATE 2026-12-04 (bench, 20:30) — scan DEPLOYED; capkit fixed; `cap found at 0x42` seen
+## STATE 2026-12-04 (bench, 20:30) — scan DEPLOYED; capkit fixed; cap found at 0x42 AND 0x64
 
 - Deployed the 0x64–0x67 scan (capkit, cap apps, game; both driver copies have `ADDRS`).
 - **First run showed a capkit bug:** every cap app printed `[capkit] not loaded: 'module'
@@ -16,9 +16,13 @@
 - Logger used: a read-only pyserial reader (scratchpad `badge_log.py`; opens the Tufty's
   by-id port, never writes). The smoke test needs a FULL badge backup as its 2nd argument
   (`backups/tufty-20261204-121809`), not a `stock-before-cap-*` one (no `menu/ui.py`).
-- Still to do on hardware: cap at 0x64 (`i2c_target_address = 0x64` in the cap's
-  config.txt line 393) → expect `cap found at 0x64`; the morning cap-app checks (plus
-  marks, menu by head and sip, apps, long-puff HOME, Cap Setup); play-test of 4749d21.
+- **Block address verified (21:28):** set the cap's `i2c_target_address = 0x64` (config.txt
+  line 393; CircuitPython auto-reloads, cap printed `I2CTarget: 0x64 on SDA=GP18 SCL=GP19`)
+  → badge `cap lost` then `cap found at 0x64`. Put back to 0x42 (report v1 belongs at 0x42;
+  config identical to `backups/cap-config-20261204-212821.txt`) → `cap found at 0x42`.
+  No badge reset needed either way: capkit retries once a second.
+- Still to do on hardware: the morning cap-app checks (plus marks, menu by head and sip,
+  apps, long-puff HOME, Cap Setup); play-test of 4749d21.
 
 ## STATE 2026-12-04 (night) — hosts look for the cap at 0x64–0x67 too (deployed 20:30, see above)
 
@@ -176,9 +180,9 @@ C next, A back, B save.
 
 ## Next (needs the devices on the bench)
 
-0. Scan deployed and `cap found at 0x42` seen (2026-12-04 20:45). Left: set the cap's
-   `i2c_target_address = 0x64` and expect `cap found at 0x64`; then the cap-apps checks from
-   the morning list (plus marks, menu by head and sip, apps, long-puff HOME, Cap Setup).
+0. DONE 2026-12-04: scan deployed; badge found the cap at 0x42 and, with the cap moved,
+   at 0x64. Left: the cap-apps checks from the morning list (plus marks, menu by head and
+   sip, apps, long-puff HOME, Cap Setup).
 1. Play-test the deployed 4749d21: reset, launch, a few minutes of sip/puff (+ double puff,
    HEAD aim) while a read-only logger records the console -- expect no "cap lost";
    compare fps with the ~22 seen before the fix. (Done: wired IO pin 2 (GP18)→SDA, pin 3 (GP19)→SCL,

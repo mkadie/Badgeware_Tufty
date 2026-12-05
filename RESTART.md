@@ -8,7 +8,7 @@
   or while the user holds an input, stored in NV, jumper / hold forces default),
   address shown at power-up, `U` unique ID reserved for automatic assignment. 0x42–0x45
   dropped (0x44 = SHT4x / Modulino Thermo); 0x42 stays for the cap's v1 report until it
-  moves to v2. Awaiting owner review (#5).
+  moves to v2. **Block DECIDED by the owner** (2026-12-04); command details still draft.
 - **Tufty input, from Pimoroni's docs:** buttons via `pressed/released/held/changed`
   per frame, no fixed meanings (examples disagree); the STEM-kit **Qw/ST Pad** (TCA9555
   at 0x21/23/25/27, d-pad, A/B/X/Y, +/−) is the documented add-on input. Reported in

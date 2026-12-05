@@ -455,14 +455,26 @@ class CapBadge:
         return getattr(self._real, name)
 
 
+def _builtin(name, *default):
+    """A name the firmware put in builtins (badge, BUTTON_A, ...).
+
+    Badgeware adds these with `builtins.badge = ...`. On MicroPython that lands in an
+    override dict which a bare name sees but getattr(builtins, name) does NOT (found on
+    the badge 2026-12-04), so look the name up the way an app's code would."""
+    try:
+        return eval(name, {})
+    except NameError:
+        if default:
+            return default[0]
+        raise
+
+
 def _button(name):
-    import builtins
-    return getattr(builtins, "BUTTON_" + name, "BUTTON_" + name)
+    return _builtin("BUTTON_" + name, "BUTTON_" + name)
 
 
 def _real_badge():
-    import builtins
-    b = getattr(builtins, "badge")
+    b = _builtin("badge")
     return b._real if isinstance(b, CapBadge) else b
 
 

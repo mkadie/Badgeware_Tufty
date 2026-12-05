@@ -58,8 +58,9 @@ class vec2:
 
 
 builtins.vec2 = vec2
-for n in ("A", "B", "C", "UP", "DOWN", "HOME"):
-    setattr(builtins, "BUTTON_" + n, "BUTTON_" + n)
+# real pins are objects, not the "BUTTON_X" strings capkit falls back to
+for i, n in enumerate(("A", "B", "C", "UP", "DOWN", "HOME")):
+    setattr(builtins, "BUTTON_" + n, 100 + i)
 builtins.HIRES, builtins.LORES, builtins.VSYNC = 1, 2, 4
 
 
@@ -129,7 +130,10 @@ def rep(held=0, pressed=0, x=0, y=0):
 
 
 link = Link()
-capkit._kit = capkit.CapBadge(bd, link)
+# as on the badge: install() must find the firmware's badge itself (builtins override dict)
+kit = capkit.install(None, link=link)
+assert kit._real is bd, kit._real
+assert kit._b["B"] == BUTTON_B and kit._b["UP"] == BUTTON_UP, kit._b
 
 # the stand-in filesystem helpers the launcher uses
 def file_exists(p):

@@ -23,10 +23,19 @@ this file is where things stand and what is left.
   side. T-Rex wrote "right side looking head on", but the port is on -X in Pimoroni's model and in
   their back-view photo, so the window is on that side. Parameters: `tab_hole_*`, `usb_*` at the top
   of `cradle_v2.py`. Schedule is tight: change only what T-Rex asks.
+- **Stick bay on the badge (Dec 8, T-Rex's ask):** the bay's two side ears (x = ±15) are replaced by an
+  ear at each end with a 3.4 mm hole at x = ±36, the badge's corner-hole spacing (`ear_x`, `badge_hole_z`
+  in `stick_bay.py`; `fit_boom.py` asserts they match `cradle_v2.tab_hole_*`). Slide the badge in, close the
+  bay, lay it on the badge's top strip (floor on the tab, centred on z = 39) and drive 2 × M3 × 14 through
+  ear + badge into the cradle: about 10 mm in the self-tap hole, tip 2 mm short of the cradle's back. The
+  ears are 2.4 mm, flat on the bed, below the cable windows. Side ears had to go: on the badge the lower
+  one would hit the case below the tab. In CAD the bay, cover and screws don't touch the badge or cradle
+  and clear the yoke and sticks from tilt -7° to 75° (the cradle itself touches the yoke below 0°).
+  `boom_assembly` now shows the bay on the badge.
 - **Accessories:** Multi-Sensor Stick sled and Qw/ST Pad holder (`cad/accessories.py`), closed
   stick bay with press-fit cover (`cad/stick_bay.py`).
 - **Every screw hole is the Chordasaurus self-tapping M3 cavity** (`cad/selftap.py`), so there are
-  no nuts, nylocks or inserts. Lock screws: 4 × M3 × 10. Badge to cradle: 2 × M3 × 12. Pitch: M3 × 20. Tilt: M3 × 30. Screw-on
+  no nuts, nylocks or inserts. Lock screws: 4 × M3 × 10. Badge to cradle: 2 × M3 × 12 (× 14 with the stick bay on it). Pitch: M3 × 20. Tilt: M3 × 30. Screw-on
   brim: 4 × M3 × 12 (brim 1.5-4.5 mm) or × 14 (3.5-6.5 mm). Pad holder stays M2.5 into 2.2 mm holes
   (the pad's holes are M2.5). The cradle knuckle and the stick bay ears are plain clearance holes.
 - `printables_listing.md` (paste-ready text) and `videos.md` (two 60 s shot lists) are in `docs/`.
@@ -72,6 +81,7 @@ python3 fit_boom.py             # pitch / tilt clearance and reach per stick com
 python3 boom_assembly.py        # step/boom_assembly.step + docs/boom_assembly.png
 python3 boom_assembly.py --screws   # screw-on assembly + docs/boom_screw_attachment.png
 python3 accessories.py; python3 stick_bay.py; python3 assembly.py   # accessories, close mount
+python3 stick_bay_figure.py      # docs/stick_bay_exploded.png (bay, and bay on the badge)
 ```
 
 Don't run `cap_hud_mount.py` by itself: it re-exports cradle v1 over `stl/cradle.stl`. To rebuild

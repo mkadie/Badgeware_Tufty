@@ -3,6 +3,7 @@ import numpy as np
 import cap_hud_mount as m
 import cradle_v2 as c2
 import boom as b
+import stick_bay as sb
 
 def stick_local(r, L):
     return b.make_stick(L).translate((0, r, b.stick_w_root - b.stick_a / 2))
@@ -10,6 +11,13 @@ def stick_local(r, L):
 def main():
     badge = c2.load_badge()
     cradle = c2.make_cradle(badge)[0]
+    assert (sb.ear_x, sb.badge_hole_z) == (c2.tab_hole_x, c2.tab_hole_z), "stick bay ears must match the badge screw holes"
+    bay = sb.on_badge(sb.make_bay()).union(sb.on_badge(sb.make_cover()))
+    print("stick bay on the badge: bay/badge %.3f bay/cradle %.3f (want 0)" % (m.inter(bay, badge), m.inter(bay, cradle)))
+    for s in sb.screws_on_badge():
+        print("  M3 x %.0f badge screw: /cradle %.2f (thread ribs only) /badge %.2f /bay %.2f" % (
+            sb.screw_len, m.inter(s, cradle), m.inter(s, badge), m.inter(s, bay)))
+        bay = bay.union(s)
     base, back, root, yoke, cpl = b.make_base(), b.make_backing(), b.make_root(), b.make_yoke(), b.make_coupler()
     print("pitch range (root, rear stick at -45) vs base:")
     for p in (-15, -10, 0, 10, 20, 30, 40, 50):
@@ -31,8 +39,9 @@ def main():
     for t in (-40, -30, -20, -10, 0, 10, 20, 30, 45, 60, 75):
         cr = b.cradle_place(cradle, uy, pitch, t)
         bd = b.cradle_place(badge, uy, pitch, t)
-        print("  tilt %4d: cradle/yoke %.2f badge/yoke %.2f cradle/stick %.2f badge/stick %.2f" % (
-            t, m.inter(cr, yk_), m.inter(bd, yk_), m.inter(cr, sticks), m.inter(bd, sticks)))
+        by = b.cradle_place(bay, uy, pitch, t)
+        print("  tilt %4d: cradle/yoke %.2f badge/yoke %.2f cradle/stick %.2f badge/stick %.2f bay/yoke %.2f bay/stick %.2f" % (
+            t, m.inter(cr, yk_), m.inter(bd, yk_), m.inter(cr, sticks), m.inter(bd, sticks), m.inter(by, yk_), m.inter(by, sticks)))
     # reach per combination
     for name, segs in (("220 only", [220]), ("220+150", [220, 150]), ("220+220", [220, 220])):
         L = sum(segs)

@@ -7,8 +7,11 @@ side skirts press into the bay and bear on the board's long edges over the
 middle, clear of the Qw/ST connectors at the ends.
 
 Print: bay floor down, cover top face down. No supports. Metric.
-Mount: VHB tape under the flat floor, or 2 x M3 through the ears.
-Slot option: step/stick_bay_cutter.step is the bay outline + joint_clear/2;
+Mount: on the badge (Dec 8): an ear at each end, 72 mm apart like the badge's two top corner holes.
+Slide the badge into the cradle, lay the closed bay on the badge's top strip and drive 2 x M3 x 14
+through ear + badge into the cradle's self-tap holes (cradle_v2.tab_hole_*). Elsewhere: VHB tape
+under the flat floor, or 2 x M3 through the ears.
+Slot option: step/stick_bay_cutter.step is the bay outline + joint_clear/2 (body only, not the ears);
 subtract it from any printed part in CAD to make a pocket the bay drops into.
 
 Run: python3 stick_bay.py   (CadQuery 2.x)
@@ -29,8 +32,13 @@ clamp = 0.10                   # skirts press this far onto the board edges
 skirt_t = 0.8                  # skirt = clamp strip width on each board edge
 conn_clear = 7.0               # keep the skirts' clamp this far from each end (Qw/ST plugs)
 wall, floor_t, lid_t = 1.6, 1.6, 1.6
-ear, m3 = 6.0, 3.4             # mounting ear beyond the wall, M3 clearance hole
-ear_x = 15.0                   # ears at x = +-ear_x
+m3 = 3.4                       # M3 clearance hole in the ears
+ear_x = 36.0                   # screw holes at x = +-ear_x: the badge's top corner holes (cradle_v2.tab_hole_x)
+ear_t = 2.4                    # end ear thickness (floor level, under the cable windows)
+ear_end = 4.0                  # ear runs this far past the hole centre
+badge_tab_y = 4.3              # badge frame: front face of the badge's top tab (the strip with the corner holes)
+badge_hole_z = 39.0            # badge frame: hole centres (cradle_v2.tab_hole_z); the bay centres on them
+screw_len = 14.0               # M3 x 14: ear 2.4 + tab 1.6 + about 10 mm into the cradle's self-tap hole
 # --------------------------------------------------------------------------
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -56,13 +64,13 @@ def make_bay():
     for sx in (-1, 1):   # cable windows: whole end wall above the board top - 0.6
         x0 = cx / 2 - 0.5 if sx > 0 else -ox / 2 - 1
         b = b.cut(box(x0, x0 + wall + 1.5, -cy / 2, cy / 2, z_bt - 0.6, z_top + 1))
-    for sy in (-1, 1):   # ears
-        y0 = oy / 2 - 0.01 if sy > 0 else -oy / 2 - ear
-        yc = sy * (oy / 2 + ear / 2)
-        for x in (-ear_x, ear_x):
-            e = box(x - 5, x + 5, y0, y0 + ear + 0.01, 0, floor_t)
-            e = e.cut(cq.Workplane("XY").center(x, yc).circle(m3 / 2).extrude(10).translate((0, 0, -1)))
-            b = b.union(e)
+    for sx in (-1, 1):   # end ears, full bay width, flat on the bed, below the cable windows (z_bt - 0.6)
+        x0, x1 = (ox / 2 - 0.01, ear_x + ear_end) if sx > 0 else (-ear_x - ear_end, -ox / 2 + 0.01)
+        b = b.union(box(x0, x1, -oy / 2, oy / 2, 0, ear_t))
+        b = b.cut(cq.Workplane("XY").center(sx * ear_x, 0).circle(m3 / 2).extrude(ear_t + 2).translate((0, 0, -1)))
+        # 0.4 x 45 deg mouth on the bed face (it sits on the badge): elephant foot stays out of the hole
+        b = b.cut(cq.Workplane("XY", origin=(0, 0, -0.01)).center(sx * ear_x, 0)
+                  .circle(m3 / 2 + 0.41).workplane(offset=0.42).circle(m3 / 2 - 0.01).loft())
     return b
 
 
@@ -76,6 +84,22 @@ def make_cover():
         c = c.union(box(-hx, hx, y0, y0 + skirt_t, z_top - skirt_d, z_top + 0.01))           # press-fit skirt
         c = c.union(box(-hx + conn_clear, hx - conn_clear, y0, y0 + skirt_t, z_bt - clamp, z_top + 0.01))  # clamp
     return c
+
+
+def on_badge(w):
+    """bay frame -> badge frame (cradle_v2): floor on the tab's front face, bay X along the badge, open side forward"""
+    return w.rotate((0, 0, 0), (1, 0, 0), 90).translate((0, badge_tab_y, badge_hole_z))
+
+
+def screws_on_badge():
+    """the two M3 x 14 (head 5.5 x 3) in the badge frame: head on the ear, shank through the tab into the cradle"""
+    out = []
+    for sx in (-1, 1):
+        y_head = badge_tab_y - ear_t
+        s = cq.Workplane("XZ", origin=(0, y_head, 0)).center(sx * ear_x, badge_hole_z).circle(2.75).extrude(3.0)
+        s = s.union(cq.Workplane("XZ", origin=(0, y_head, 0)).center(sx * ear_x, badge_hole_z).circle(1.5).extrude(-screw_len))
+        out.append(s)
+    return out
 
 
 def board():
@@ -100,7 +124,7 @@ def vol(w):
 
 def main():
     bay, cov, brd = make_bay(), make_cover(), board()
-    print("bay %.1f x %.1f (ears %.1f) x %.1f mm + cover %.1f" % (ox, oy, oy + 2 * ear, z_top, lid_t))
+    print("bay %.1f x %.1f x %.1f mm (ears to +-%.1f, holes %.0f apart) + cover %.1f" % (ox, oy, z_top, ear_x + ear_end, 2 * ear_x, lid_t))
     print("bay/board overlap %.3f mm3 (want 0)" % vol(bay.intersect(brd)))
     print("cover/bay overlap %.3f mm3" % vol(cov.intersect(bay)))
     print("cover/board overlap %.3f mm3 (edge clamp)" % vol(cov.intersect(brd)))

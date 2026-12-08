@@ -1,5 +1,9 @@
 # RESTART — read this first
 
+## STATE 2026-12-08 — cap mount added (`cap_mount/`)
+
+- The printed cap-brim HUD mount is in `cap_mount/`; `cap_mount/HANDOFF.md` has its state, rebuild steps and open items (print/fit, 2 videos, Printables upload by 2026-12-08).
+
 ## STATE 2026-12-05 (bench, 04:20–04:55 UTC) — cap apps work by head + sip; three fixes
 
 - **Owner checks passed:** plus marks all there; head moves the menu; sip opened Clock;

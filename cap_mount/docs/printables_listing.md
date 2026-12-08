@@ -18,7 +18,7 @@ I build open-source assistive tech under TSSFAA (T-Rex Successful, Slightly Famo
 
 - **Brim base:** two plates clamp the brim with 2 zip ties, or with 4 M3 screws into self-tapping bosses.
 - **Pitch screw:** an M3 friction screw sets how far the boom points down.
-- **No nuts or inserts:** every screw threads into the same self-tapping M3 hole I use in the Chordasaurus case. The screw cuts its own thread.
+- **No nuts or inserts:** every screw threads into the same self-tapping M3 hole I use in the Chordasaurus case, designed by Thomas. The screw cuts its own thread.
 - **Stick:** 10 × 10 mm, printed in two pieces with a coupler, or use 10 mm square aluminium tube.
 - **Sliding yoke:** slides along the stick to set the reading distance; one lock screw.
 - **Tilt hinge:** an M3 friction screw sets the screen angle (0-75°).
@@ -79,6 +79,10 @@ Bunny Feeding Frenzy runs on the badge; UP+DOWN recentres the aim.
 ## Make it fit you
 
 Everything is parametric (CadQuery). `boom.py` holds the eye position, the designed distance and the clearances; `fit_boom.py` checks clearances and reach. STEP files are included for Fusion 360 and other CAD.
+
+## Credits
+
+Self-tapping M3 hole design: Thomas.
 
 ## Tags (suggested)
 badgeware, tufty, tufty2350, pimoroni, cyberdeck, hud, head-up display, wearable, assistive technology, accessibility, cap mount, adjustable, no supports

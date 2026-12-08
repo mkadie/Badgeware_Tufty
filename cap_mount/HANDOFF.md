@@ -53,7 +53,7 @@ this file is where things stand and what is left.
 
 ## Self-tap hole spec
 
-From chord_braille `mech/case` (v7b, CHANGELOG): `M3ThreadCutter.step`, T-Rex's cutter body. A
+From chord_braille `mech/case` (v7b, CHANGELOG): `M3ThreadCutter.step`, the cutter body; the self-tapping hole design is Thomas's (credit him). A
 3.2 mm bore with three ribs at 2.6 mm that the screw cuts, a 1.5 mm lead-in at the entry face,
 7.3 mm deep blind cavities (7.0 mm of thread). Counterbores for the hinge screw heads are 6.4 × 2.5.
 Where a hole lies sideways in print, `selftap.py` turns a lobe up, adds a 45° teardrop roof and fills
@@ -61,8 +61,8 @@ under the two upper ribs at 42° so the hole prints without supports.
 
 ## Files kept out of git (copy them in to rebuild)
 
-- `cad/M3ThreadCutter.step`: T-Rex's cutter, from the private chord_braille repo
-  (`mech/case/M3ThreadCutter.step`). Copy it into `cad/`, or set `SELF_TAP_STEP=/path/to/it`.
+- `cad/M3ThreadCutter.step`: Thomas's self-tapping hole cutter, from the private chord_braille repo
+  (`mech/case/M3ThreadCutter.step`). T-Rex: it must not go in this repo or the Printables zip. Copy it into `cad/`, or set `SELF_TAP_STEP=/path/to/it`.
   Every part with a screw hole needs it to rebuild. The committed STL/STEP already have the holes.
 - `cad/badge_case_solid_w_holes.step`: Pimoroni's Tufty case model. `cradle_v2.py`, `boom.py`'s fit
   checks and the assemblies need it. Not ours to publish.

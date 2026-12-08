@@ -1,6 +1,6 @@
 """M3 self-tapping holes, the same cavity as the Chordasaurus case (chord_braille mech/case, v7b).
 
-M3ThreadCutter.step is T-Rex's thread-cutter body: a 3.2 mm bore with three 0.75 mm lobes, leaving three
+Self-tapping hole design by Thomas. M3ThreadCutter.step is the thread-cutter body: a 3.2 mm bore with three 0.75 mm lobes, leaving three
 ribs at 2.6 mm for the screw to cut, and a 1.5 mm lead-in where the screw enters. The screw cuts its own
 thread on first insertion: no nuts, no heat-set inserts, no pilot drilling. The case uses 7.3 mm deep
 cavities with 7.0 mm of thread.
@@ -14,8 +14,8 @@ import os, math
 import cadquery as cq
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# The cutter body is T-Rex's own file from the Chordasaurus repo (chord_braille mech/case/M3ThreadCutter.step).
-# It is not committed here: copy it next to this script, or point SELF_TAP_STEP at it.
+# The cutter body (Thomas's design) comes from the Chordasaurus repo (chord_braille mech/case/M3ThreadCutter.step).
+# It is not included here or in the Printables zip: copy it next to this script, or point SELF_TAP_STEP at it.
 SELF_TAP_STEP = os.environ.get("SELF_TAP_STEP", os.path.join(HERE, "M3ThreadCutter.step"))
 CUTTER_LEN = 15.0
 SELF_TAP_LEN = 7.3        # blind cavity depth used in the Chordasaurus panel bosses

@@ -49,7 +49,7 @@ coupler_len = 50.0
 rear_min = -45.0               # stick's rear end no further back than this (along the stick) or it hits the crown
 sock = stick_a + jc            # 10.15 socket
 wall = 2.4
-# M3 self-tapping holes: T-Rex's thread-cutter cavity from the Chordasaurus case (M3ThreadCutter.step, the same
+# M3 self-tapping holes: Thomas's thread-cutter cavity from the Chordasaurus case (M3ThreadCutter.step, the same
 # file as chord_braille mech/case): a 3.2 bore with three 0.75 lobes leaving ribs at 2.6 for the screw to cut,
 # 1.5 lead-in where the screw enters. No nuts, no inserts, no pilot drilling.
 self_tap_len = st.SELF_TAP_LEN # 7.3 blind cavity depth, as in the Chordasaurus panel bosses (7.0 of thread)

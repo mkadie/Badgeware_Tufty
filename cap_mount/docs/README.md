@@ -40,7 +40,7 @@ A 10 mm square aluminium tube cut to length can replace both printed sticks and 
 ## Hardware
 
 - Zip ties up to 4.8 mm wide: 2 for the base, 2 for the counterweight.
-Every screw hole is the Chordasaurus case's self-tapping M3 cavity (`cad/M3ThreadCutter.step`, used through `cad/selftap.py`): a 3.2 mm bore with three ribs at 2.6 mm that the screw cuts its thread into, and a 1.5 mm lead-in. Use ordinary M3 socket-head (ISO 4762) machine screws; the first insertion cuts the thread. Where the hole lies sideways in print, the two upper ribs get a small fill underneath so they print without supports.
+Every screw hole is the Chordasaurus case's self-tapping M3 cavity, designed by Thomas (built by `cad/selftap.py` from his thread-cutter STEP, which isn't included): a 3.2 mm bore with three ribs at 2.6 mm that the screw cuts its thread into, and a 1.5 mm lead-in. Use ordinary M3 socket-head (ISO 4762) machine screws; the first insertion cuts the thread. Where the hole lies sideways in print, the two upper ribs get a small fill underneath so they print without supports.
 
 - Screw-on base instead: 4 × M3 × 12 screws + 4 washers for a brim 1.5 to 4.5 mm thick, or M3 × 14 for 3.5 to 6.5 mm.
 - 1 × M3 × 20: pitch (head in the left ear's counterbore, threads into the right ear).

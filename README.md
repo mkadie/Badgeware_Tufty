@@ -17,6 +17,7 @@ Contest: Printables "Pimoroni Badgeware Cyberdecks" —
 | `badge_apps/` | the badge's stock apps made cap-ready (`capkit`, plus marks, Cap Setup) | |
 | `Standards-For-Assistive-Devices/` | **the standards** ([mkadie/Standards-For-Assistive-Devices](https://github.com/mkadie/Standards-For-Assistive-Devices), private draft): OIR over I2C (actions, direction mapping, keys), survey of existing standards | `main` |
 | `docs/standard-test-devices.md` | **why**: standard, affordable devices as test beds for assistive input | |
+| `cap_mount/` | the printed cap-brim HUD mount (boom, cradle, accessories): CadQuery scripts, STL, STEP, docs. **Start with `cap_mount/HANDOFF.md`.** | |
 | `RESTART.md` | where things stand, what is next | |
 | `CLAUDE.md` | rules for working in this tree | |
 

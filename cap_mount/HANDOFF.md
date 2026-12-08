@@ -1,0 +1,95 @@
+# cap_mount: hand-off for Claude Code
+
+Cap-brim HUD mount for the Pimoroni Tufty 2350, for the Printables "Badgeware Cyberdecks" contest
+(entries close 2026-12-09 23:59 UTC). Start with `docs/README.md` (parts, hardware, assembly);
+this file is where things stand and what is left.
+
+## State (2026-12-08)
+
+- **Main mount: the cap boom** (`cad/boom.py`). Brim base (zip-tied, or 4 × M3 screw-on) → pitch
+  fork → root → 10 × 10 mm stick (220 + 150 with a coupler, or 10 mm square aluminium tube) →
+  sliding yoke → tilt hinge → cradle v2 → badge. Optional counterweight box on the back strap.
+- **First version: the magnetic close mount** (`cad/cap_hud_mount.py`: brim_clip, arm, cradle v1).
+  T-Rex printed it: the screen sat about 10 cm from the eye, too close to focus. Kept for reference,
+  not in the Printables upload.
+- **Cradle v2** (`cad/cradle_v2.py`) is cut from Pimoroni's Tufty case model with 0.2 mm slip;
+  the badge slides up from below and two 1.75 mm filament pins lock it.
+- **Accessories:** Multi-Sensor Stick sled and Qw/ST Pad holder (`cad/accessories.py`), closed
+  stick bay with press-fit cover (`cad/stick_bay.py`).
+- **Every screw hole is the Chordasaurus self-tapping M3 cavity** (`cad/selftap.py`), so there are
+  no nuts, nylocks or inserts. Lock screws: 4 × M3 × 10. Pitch: M3 × 20. Tilt: M3 × 30. Screw-on
+  brim: 4 × M3 × 12 (brim 1.5-4.5 mm) or × 14 (3.5-6.5 mm). Pad holder stays M2.5 into 2.2 mm holes
+  (the pad's holes are M2.5). The cradle knuckle and the stick bay ears are plain clearance holes.
+- `printables_listing.md` (paste-ready text) and `videos.md` (two 60 s shot lists) are in `docs/`.
+
+## Design assumptions (change at the top of the scripts and re-run)
+
+- Head frame: X right, Y forward, Z up; brim top Z = 0, brim front edge Y = 0.
+- `eye` in `boom.py`: (0, -85, -35) mm, 85 behind the brim edge and 35 below its top. Assumed, not
+  measured on T-Rex.
+- `target_d` 350 mm, `gaze_down` 12° below straight ahead. Basis: Boccardo 2020, n = 233, phone
+  reading distance 36.8 ± 6.6 cm. Reach: 220 + 150 stick about 27-37 cm; 220 + 220 about 32-44 cm.
+- `brim_t` 4.0 mm in `cap_hud_mount.py` (only places the backing plate in the assembly).
+- `joint_clear` 0.15 mm total (T-Rex's printers): stick sockets 10.15 mm, knuckle slot.
+- House print rules: no supports, 45° overhangs, flat bed face, STLs exported in print orientation.
+
+## Self-tap hole spec
+
+From chord_braille `mech/case` (v7b, CHANGELOG): `M3ThreadCutter.step`, T-Rex's cutter body. A
+3.2 mm bore with three ribs at 2.6 mm that the screw cuts, a 1.5 mm lead-in at the entry face,
+7.3 mm deep blind cavities (7.0 mm of thread). Counterbores for the hinge screw heads are 6.4 × 2.5.
+Where a hole lies sideways in print, `selftap.py` turns a lobe up, adds a 45° teardrop roof and fills
+under the two upper ribs at 42° so the hole prints without supports.
+
+## Files kept out of git (copy them in to rebuild)
+
+- `cad/M3ThreadCutter.step`: T-Rex's cutter, from the private chord_braille repo
+  (`mech/case/M3ThreadCutter.step`). Copy it into `cad/`, or set `SELF_TAP_STEP=/path/to/it`.
+  Every part with a screw hole needs it to rebuild. The committed STL/STEP already have the holes.
+- `cad/badge_case_solid_w_holes.step`: Pimoroni's Tufty case model. `cradle_v2.py`, `boom.py`'s fit
+  checks and the assemblies need it. Not ours to publish.
+- `step/*_with_tufty_model.step`: assemblies containing that model.
+
+`cad/.gitignore` lists all three.
+
+## Rebuild
+
+```bash
+pip install cadquery matplotlib shapely numpy
+cd cap_mount/cad
+python3 cradle_v2.py            # cradle + corner coupon (needs the badge STEP)
+python3 boom.py                 # boom parts, counterweight, screw-on plates -> ../stl ../step
+python3 fit_boom.py             # pitch / tilt clearance and reach per stick combination
+python3 boom_assembly.py        # step/boom_assembly.step + docs/boom_assembly.png
+python3 boom_assembly.py --screws   # screw-on assembly + docs/boom_screw_attachment.png
+python3 accessories.py; python3 stick_bay.py; python3 assembly.py   # accessories, close mount
+```
+
+Don't run `cap_hud_mount.py` by itself: it re-exports cradle v1 over `stl/cradle.stl`. To rebuild
+only the close-mount arm, import it and export `make_arm()`.
+
+Check every STL with the fdm-print-design skill's checker
+(`check_printability.py stl/*.stl`). Last run: all 20 PASS.
+
+## Verified vs not
+
+Verified in CAD: every part passes the no-support check. Assembled overlaps are 0 (screws threading
+the self-tap ribs aside). The root and stick clear the base for pitch -15° to 50°. The cradle clears
+the yoke for tilt 0-75° (it touches at -10°). The badge model has no overlap with cradle v2.
+
+Not verified:
+- **Print and fit:** nothing of the boom has been printed yet. Check first: the stick in the
+  root, yoke and coupler sockets; the self-tap holes in sideways-printed parts (root, yoke, coupler,
+  pitch fork); and the badge slide in cradle v2 (print `coupon_cradle_corner` first).
+- **Badge weight and balance:** Pimoroni doesn't list the badge's weight. Full balance would need
+  about 4-5 × the front weight on the back strap. The counterweight box holds 100-150 g, so it only
+  takes part of the load.
+- **Brim thickness** (4.0 mm assumed) and the eye position: measure on the real cap and wearer.
+- **Stick stiffness:** about 3-4 mm of droop in PLA, estimated rather than measured.
+
+## Open items (T-Rex)
+
+1. Print, fit and photograph the boom and accessories.
+2. Shoot the 2 short videos (`docs/videos.md`).
+3. Publish on Printables by Tuesday 2026-12-08 (`docs/printables_listing.md`); entries close
+   2026-12-09 23:59 UTC.

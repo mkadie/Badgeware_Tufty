@@ -12,6 +12,7 @@ import cadquery as cq
 import cap_hud_mount as m
 import cradle_v2 as c2
 import boom as b
+import stick_bay as sb
 from assembly import badge_envelope, tris, cyl_x, hex_x, save_step
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -87,6 +88,12 @@ def parts(badge, real_badge, C, screws=False):
         x0 = s * xb if s < 0 else xb - 15.0
         pin = cq.Workplane("YZ", origin=(x0, 0, 0)).center(y_pin, z_pin).circle(0.875).extrude(15.0)
         P["filament_pin_%d" % (i + 1)] = (b.cradle_place(pin, uy, p, t), pin_c)
+    # Multi-Sensor Stick bay on the badge's top strip, held by the badge's two screws (M3 x 14 through ear + badge)
+    P["stick_bay"] = (b.cradle_place(sb.on_badge(sb.make_bay()), uy, p, t), ORANGE)
+    P["stick_bay_cover"] = (b.cradle_place(sb.on_badge(sb.make_cover()), uy, p, t), (0.3, 0.3, 0.32))
+    P["multi_sensor_stick"] = (b.cradle_place(sb.on_badge(sb.board()), uy, p, t), (0.10, 0.25, 0.60))
+    for i, s in enumerate(sb.screws_on_badge()):
+        P["badge_screw_m3x14_%d" % (i + 1)] = (b.cradle_place(s, uy, p, t), STEEL)
     # counterweight on the back strap (box floor against the strap, opening facing back)
     cw = lambda w: b.rot_x(w, 90).translate((0, -262.0, -55.0))
     P["counterweight_box"] = (cw(b.make_cw_box()), ORANGE)
@@ -259,7 +266,7 @@ def main():
         for bn in names[i + 1:]:
             v = m.inter(P[a][0], P[bn][0])
             if v > 0.01 and not (("bolt" in a or "bolt" in bn or "screw" in a or "screw" in bn or "lock" in a or "lock" in bn or "nylock" in a or "nylock" in bn
-                                  or "pin" in a or "pin" in bn)):
+                                  or "pin" in a or "pin" in bn)) and {a, bn} != {"stick_bay_cover", "multi_sensor_stick"}:   # cover clamps the board edges
                 bad.append((a, bn, v))
     print("part overlaps (hardware excluded):", bad or "none")
     if "--draw-only" not in sys.argv:

@@ -46,7 +46,7 @@ Every screw hole is the Chordasaurus case's self-tapping M3 cavity (`cad/M3Threa
 - 1 × M3 × 20: pitch (head in the left ear's counterbore, threads into the right ear).
 - 1 × M3 × 30: screen tilt (head in the left prong's counterbore, threads into the right prong).
 - 4 × M3 × 10: lock screws (root 1, coupler 2, yoke 1).
-- 2 × M3 × 12: badge to cradle, through the badge's top corner holes into the cradle's top blocks (self-tap holes that go right through).
+- 2 × M3 × 12: badge to cradle, through the badge's top corner holes into the cradle's top blocks (self-tap holes that go right through). With the stick bay on the badge, 2 × M3 × 14 instead: they go through the bay's ears as well.
 - No nuts, nylocks or inserts.
 - 2 × 15 mm pieces of 1.75 mm filament: badge lock pins.
 - Counterweight: steel nuts or fishing weights (about 100 g of steel or 150 g of lead fills the box).
@@ -57,7 +57,7 @@ Every screw hole is the Chordasaurus case's self-tapping M3 cavity (`cad/M3Threa
    Screw-on option: hold the top plate on the brim with its front edge on the brim's front edge and drill the brim at its 4 holes with a 3.5 mm bit. Put the backing plate underneath and drive the 4 screws, with washers, from the top into its bosses; the first turn in cuts the thread. Don't overtighten: the brim should be clamped, not crushed.
 2. Push the 220 stick through the root. Put the root in the fork and drive the M3 × 20 in from the left until it threads into the right ear, tight enough to hold the angle.
 3. Join the 150 stick with the coupler and its 2 lock screws. Slide the yoke on from the front.
-4. Put the cradle knuckle between the yoke's hinge prongs and drive the M3 × 30 in from the left until it threads into the right prong, snug enough to hold the tilt. Then slide the badge in, push in the filament pins, and screw the badge's two top corner holes to the cradle with the 2 × M3 × 12.
+4. Put the cradle knuckle between the yoke's hinge prongs and drive the M3 × 30 in from the left until it threads into the right prong, snug enough to hold the tilt. Then slide the badge in, push in the filament pins, and screw the badge's two top corner holes to the cradle with the 2 × M3 × 12. With the stick bay: put the Multi-Sensor Stick in the bay, press the cover on, lay the bay on the badge's top strip with its ears over the corner holes, and drive the 2 × M3 × 14 through ear and badge into the cradle.
 5. Put the cap on. Slide the yoke until the screen is sharp and comfortable, then tighten its lock screw. Loosen the pitch screw and lower the boom until the screen sits just below your straight-ahead view, then tighten it. Tilt the screen to face your eyes. Trim any stick that sticks out past the yoke.
 6. Optional: fill the counterweight box, press on the lid and zip-tie it to the back strap.
 
@@ -86,7 +86,7 @@ The badge is out on a long lever, so the cap wants to tip forward.
 | File | Print | Notes |
 |---|---|---|
 | `stl/stick_sled.stl` | base down | Holds the Multi-Sensor Stick for tilt. Stick it on with VHB tape (cap top, cradle top, anywhere) or sew / zip-tie it through the 4 corner holes. The stick slides in from either end and both Qw/ST ends stay free. |
-| `stl/stick_bay.stl` + `stl/stick_bay_cover.stl` | bay floor down, cover top down | Closed IMU bay for the Multi-Sensor Stick (`cad/stick_bay.py`). Press-fit cover clamps the board's long edges; a Qw/ST cable window at each end. VHB under the floor or 2 × M3 through the ears (plain 3.4 mm clearance holes: the thread is in whatever you fix it to). `step/stick_bay_cutter.step` cuts a matching pocket into any other part. |
+| `stl/stick_bay.stl` + `stl/stick_bay_cover.stl` | bay floor down, cover top down | Closed IMU bay for the Multi-Sensor Stick (`cad/stick_bay.py`). Press-fit cover clamps the board's long edges; a Qw/ST cable window at each end. An ear at each end with a 3.4 mm hole, 72 mm apart: the same spacing as the badge's top corner holes, so the bay sits on the badge's top strip and the badge's two screws (M3 × 14 with the bay) go through ear and badge into the cradle. Elsewhere: VHB under the floor or 2 × M3 through the ears. `step/stick_bay_cutter.step` cuts a matching pocket into any other part. |
 | `stl/pad_holder.stl` | base down | Holds the Qw/ST Pad with 2 × M2.5 × 6 mm screws (self-tapping into 2.2 mm standoff holes; the pad's holes are M2.5, so the M3 Chordasaurus cavity doesn't fit here). Slots take a 20 mm strap for a wrist, arm rest or thigh. Top edge and floor are open so the Qw/ST cable can go any way; plug it into the stick's spare Qw/ST port. |
 
 Measure: `stick_board_t` and `pad_board_t` (PCB thickness, set to 1.6 mm). Pad size and hole spacing came from Pimoroni's listing (58 × 25 mm, M2.5 holes 52 mm apart, 3 mm in from the top corners).

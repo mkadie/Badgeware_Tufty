@@ -14,10 +14,19 @@ this file is where things stand and what is left.
   not in the Printables upload.
 - **Cradle v2** (`cad/cradle_v2.py`) is cut from Pimoroni's Tufty case model with 0.2 mm slip;
   the badge slides up from below and two 1.75 mm filament pins lock it.
+- **Dec 8 frame changes (T-Rex's notes after the first print, nothing else changed):** two self-tap
+  M3 holes through the top blocks at the badge's top corner holes (x = ±36, z = 39 in the badge frame;
+  lead-in on the face behind the tab, through to the back, 0.4 mm mouth chamfer on the bed face);
+  2 × M3 × 12 screw the badge to the frame. An oversized USB-C window through the left rail
+  (the badge's -X edge: left looking at the screen, right seen from the back), 18 mm along the edge
+  × 13 mm, centred on the port (z = 0, y 2-15), with a 9 mm bridge and 45° shoulders on the print-up
+  side. T-Rex wrote "right side looking head on", but the port is on -X in Pimoroni's model and in
+  their back-view photo, so the window is on that side. Parameters: `tab_hole_*`, `usb_*` at the top
+  of `cradle_v2.py`. Schedule is tight: change only what T-Rex asks.
 - **Accessories:** Multi-Sensor Stick sled and Qw/ST Pad holder (`cad/accessories.py`), closed
   stick bay with press-fit cover (`cad/stick_bay.py`).
 - **Every screw hole is the Chordasaurus self-tapping M3 cavity** (`cad/selftap.py`), so there are
-  no nuts, nylocks or inserts. Lock screws: 4 × M3 × 10. Pitch: M3 × 20. Tilt: M3 × 30. Screw-on
+  no nuts, nylocks or inserts. Lock screws: 4 × M3 × 10. Badge to cradle: 2 × M3 × 12. Pitch: M3 × 20. Tilt: M3 × 30. Screw-on
   brim: 4 × M3 × 12 (brim 1.5-4.5 mm) or × 14 (3.5-6.5 mm). Pad holder stays M2.5 into 2.2 mm holes
   (the pad's holes are M2.5). The cradle knuckle and the stick bay ears are plain clearance holes.
 - `printables_listing.md` (paste-ready text) and `videos.md` (two 60 s shot lists) are in `docs/`.
@@ -80,7 +89,9 @@ the yoke for tilt 0-75° (it touches at -10°). The badge model has no overlap w
 Not verified:
 - **Print and fit:** nothing of the boom has been printed yet. Check first: the stick in the
   root, yoke and coupler sockets; the self-tap holes in sideways-printed parts (root, yoke, coupler,
-  pitch fork); and the badge slide in cradle v2 (print `coupon_cradle_corner` first).
+  pitch fork). T-Rex has printed cradle v2 and the badge sits in it (Dec 8 photos); the Dec 8
+  screw holes and USB-C window are not printed yet. The badge's corner holes are 3.0 mm in
+  Pimoroni's model, so the M3 screws are snug through them; check a USB-C plug fits the window.
 - **Badge weight and balance:** Pimoroni doesn't list the badge's weight. Full balance would need
   about 4-5 × the front weight on the back strap. The counterweight box holds 100-150 g, so it only
   takes part of the load.

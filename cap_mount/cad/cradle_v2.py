@@ -15,6 +15,7 @@ import cadquery as cq
 from shapely.geometry import Polygon, box as sbox
 from shapely.ops import unary_union
 import cap_hud_mount as m
+import selftap as st
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..")
@@ -33,6 +34,14 @@ kw = m.slot_half - m.joint_clear # knuckle half width 10.05
 yk = y_bed - k                   # hinge axis
 zk = z_blk_top + k
 pin_d = 1.75 + m.joint_clear
+# badge screws: the tab's two top corner holes (Pimoroni model: 3.0 mm at x = +/-36, z = 39) screw into the
+# top blocks. Chordasaurus self-tap M3 cavity, lead-in at the block face behind the tab, through to the back.
+tab_hole_x, tab_hole_z = 36.0, 39.0
+# USB-C: the port is on the badge's -X edge (left looking at the screen, right seen from the back), centred
+# z = 0, y = 8.7, case opening 11.9 x 4.8. Oversized window through the left rail for a cable's plug.
+usb_z_half = 9.0                 # 18 mm along the edge
+usb_y_top, usb_y_bot = 2.0, 15.0  # print up is -Y: 9 mm flat bridge at y_top with 45 deg shoulders
+usb_bridge = 9.0
 
 
 def load_badge():
@@ -138,7 +147,20 @@ def make_cradle(badge):
         hole = (cq.Workplane("YZ", origin=(sgn * (x_out + 3.0), 0, 0)).center(y_pin, z_pin)
                 .polygon(4, pin_d * math.sqrt(2)).extrude(-sgn * (x_out + 3.0 - 30)))
         c = c.cut(hole)
-    # safety: never overlap the badge
+    # badge screw holes: self-tap from the block face (y = tab_back) through the back (y = y_bed); vertical in print
+    for sgn in (1, -1):
+        L = y_bed - tab_back + 0.3
+        h = st._along_z(L).rotate((0, 0, 0), (1, 0, 0), -90).translate((sgn * tab_hole_x, tab_back, tab_hole_z))
+        c = c.cut(h)
+        # 0.4 x 45 deg mouth on the bed face for elephant foot
+        c = c.cut(cq.Workplane("XZ", origin=(0, y_bed + 0.01, 0)).center(sgn * tab_hole_x, tab_hole_z)
+                  .circle(st.R + 0.41).workplane(offset=0.42).circle(st.R - 0.01).loft())
+    # USB-C window through the left rail
+    sh = (2 * usb_z_half - usb_bridge) / 2
+    y_sh = usb_y_top + sh
+    prof = [(usb_y_bot, -usb_z_half), (y_sh, -usb_z_half), (usb_y_top, -usb_bridge / 2),
+            (usb_y_top, usb_bridge / 2), (y_sh, usb_z_half), (usb_y_bot, usb_z_half)]
+    c = c.cut(m.poly_yz(prof, -x_out - 2, -x_in_l + 0.5))
     return c, z_pin, y_pin, z_body_bot
 
 

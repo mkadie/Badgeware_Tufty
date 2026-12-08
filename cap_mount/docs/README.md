@@ -29,7 +29,7 @@ The eye position is an assumption: 85 mm behind the brim's front edge and 35 mm 
 | `stl/boom_stick_150.stl` | lying flat | Front extension. Print a second 220 instead for 32 to 44 cm. |
 | `stl/boom_coupler.stl` | standing, use a brim | Joins the two sticks, 2 lock screws. |
 | `stl/boom_yoke.stl` | standing, as exported | Slides along the stick (lock screw) and carries the cradle hinge. 4 perimeters. |
-| `stl/cradle.stl` | back face down | Same cradle as before. The badge slides up in from the bottom; 2 filament pins below it lock it in. |
+| `stl/cradle.stl` | back face down | The badge slides up in from the bottom; 2 filament pins below it lock it in, and 2 M3 screws through the badge's top corner holes hold it to the frame. An 18 × 13 mm window in the left rail (right, seen from the back) leaves the USB-C port free for a cable with the badge in place. |
 | `stl/counterweight_box.stl` + `stl/counterweight_lid.stl` | floor down, lid plate down | Optional. 50 × 30 × 16 mm inside; press-fit lid; 2 zip-tie tunnels under the floor. |
 | `stl/coupon_cradle_corner.stl` | first | Top-right corner of the cradle, to check the badge slide before the full cradle. |
 
@@ -46,6 +46,7 @@ Every screw hole is the Chordasaurus case's self-tapping M3 cavity (`cad/M3Threa
 - 1 × M3 × 20: pitch (head in the left ear's counterbore, threads into the right ear).
 - 1 × M3 × 30: screen tilt (head in the left prong's counterbore, threads into the right prong).
 - 4 × M3 × 10: lock screws (root 1, coupler 2, yoke 1).
+- 2 × M3 × 12: badge to cradle, through the badge's top corner holes into the cradle's top blocks (self-tap holes that go right through).
 - No nuts, nylocks or inserts.
 - 2 × 15 mm pieces of 1.75 mm filament: badge lock pins.
 - Counterweight: steel nuts or fishing weights (about 100 g of steel or 150 g of lead fills the box).
@@ -56,7 +57,7 @@ Every screw hole is the Chordasaurus case's self-tapping M3 cavity (`cad/M3Threa
    Screw-on option: hold the top plate on the brim with its front edge on the brim's front edge and drill the brim at its 4 holes with a 3.5 mm bit. Put the backing plate underneath and drive the 4 screws, with washers, from the top into its bosses; the first turn in cuts the thread. Don't overtighten: the brim should be clamped, not crushed.
 2. Push the 220 stick through the root. Put the root in the fork and drive the M3 × 20 in from the left until it threads into the right ear, tight enough to hold the angle.
 3. Join the 150 stick with the coupler and its 2 lock screws. Slide the yoke on from the front.
-4. Put the cradle knuckle between the yoke's hinge prongs and drive the M3 × 30 in from the left until it threads into the right prong, snug enough to hold the tilt. Then slide the badge in and push in the filament pins.
+4. Put the cradle knuckle between the yoke's hinge prongs and drive the M3 × 30 in from the left until it threads into the right prong, snug enough to hold the tilt. Then slide the badge in, push in the filament pins, and screw the badge's two top corner holes to the cradle with the 2 × M3 × 12.
 5. Put the cap on. Slide the yoke until the screen is sharp and comfortable, then tighten its lock screw. Loosen the pitch screw and lower the boom until the screen sits just below your straight-ahead view, then tighten it. Tilt the screen to face your eyes. Trim any stick that sticks out past the yoke.
 6. Optional: fill the counterweight box, press on the lid and zip-tie it to the back strap.
 
@@ -73,7 +74,7 @@ The badge is out on a long lever, so the cap wants to tip forward.
 ## Measure before the full print
 
 - `eye` and `target_d` at the top of `cad/boom.py` (eye position and the designed distance). `brim_t` in `cad/cap_hud_mount.py` sets the backing plate position in the assembly only.
-- The cradle (`cad/cradle_v2.py`) is cut from Pimoroni's Tufty case model with 0.2 mm slip all round. If the slide is tight, raise `slip` and re-run. The script needs Pimoroni's Tufty case STEP saved next to it as `badge_case_solid_w_holes.step`; it isn't included here.
+- The cradle (`cad/cradle_v2.py`) is cut from Pimoroni's Tufty case model with 0.2 mm slip all round. If the slide is tight, raise `slip` and re-run. The badge's corner holes are 3.0 mm in Pimoroni's model, so an M3 screw is a snug fit through them. The script needs Pimoroni's Tufty case STEP saved next to it as `badge_case_solid_w_holes.step`; it isn't included here.
 - `joint_clear` 0.15 mm total sets the stick sockets (10.15 mm) and the fork gap.
 
 ## Close mount (first version)

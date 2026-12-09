@@ -45,7 +45,7 @@ NOT_CAP = {"mass_storage": "reboots straight into USB disk mode: nothing to cont
 
 def block(app):
     return (
-        "# Sip-N-Puff cap: head turns = arrow buttons, sip/puff = B, long puff = HOME.\n"
+        "# Sip-N-Puff cap or Qw/ST Pad + stick: head = arrow buttons, sip/puff/+/- = B, long puff or +- = HOME.\n"
         "# Added by Badgeware_Tufty/badge_apps/tools/make_cap_apps.py; see /system/lib/capkit.py.\n"
         "import sys as _capsys\n"
         "if \"/system/lib\" not in _capsys.path:\n"
@@ -76,10 +76,11 @@ def patch_menu(src):
     init = open(os.path.join(src, "menu", "__init__.py")).read()
     init = sub(init, "import ui\n",
                "import ui\n\n"
-               "# Sip-N-Puff cap drives the menu too (no long-puff HOME here: this is home)\n"
+               "# Sip-N-Puff cap or Qw/ST Pad drives the menu too (no HOME gesture here: this is home;\n"
+               "# pad + launches, pad - only recentres when held)\n"
                "try:\n"
                "    import capkit\n"
-               "    badge = capkit.install(\"/system/apps/menu\", home=False)\n"
+               "    badge = capkit.install(\"/system/apps/menu\", home=False, minus=None)\n"
                "except Exception as _caperr:   # no capkit: the plain buttons, as stock\n"
                "    print(\"[capkit] not loaded:\", _caperr)\n", "import")
     init = sub(init, "sys.path.insert(0, \"/\")\n",
@@ -88,7 +89,7 @@ def patch_menu(src):
                "    sys.path.append(\"/system/lib\")\n", "path")
     init = sub(init, "    ui.draw_header()\n",
                "    ui.draw_header()\n\n"
-               "    # a plus left of the battery while the Sip-N-Puff cap is connected\n"
+               "    # a plus left of the battery while the Sip-N-Puff cap or a Qw/ST Pad is connected\n"
                "    if getattr(badge, \"alive\", False):\n"
                "        screen.pen = ui.phosphor\n"
                "        screen.rectangle(127, 7, 6, 2)\n"

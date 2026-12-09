@@ -1,4 +1,5 @@
-"""capkit -- run the stock Badgeware apps from the T-Rex Sip-N-Puff cap.
+"""capkit -- run the stock Badgeware apps from the T-Rex Sip-N-Puff cap, or from a
+Qw/ST Pad plus the Multi-Sensor Stick.
 
 One line in an app swaps the badge's button object for a stand-in that adds the
 cap's input to the real buttons (the buttons keep working):
@@ -31,11 +32,26 @@ After install() nothing is passed on until the cap is neutral (no sip/puff held,
 head centred), so the sip that launched an app does not leak into it.
 Anything that goes wrong in here is printed once and the cap is switched off:
 the app itself must never crash because of the cap.
+
+Pad + stick (no cap): Pimoroni's Qw/ST Pad (qwstpad_badge.py) and the Multi-Sensor
+Stick (stick_tilt.py) on the same Qw/ST port.
+
+    either direction pad (D-pad, or X/B/Y/A by position) -> UP / DOWN / A / C
+    +                          -> "plus" (B; selects in the launcher)
+    -                          -> "minus" (B in apps; nothing in the launcher)
+    - held recal_ms            -> recentre: the stick's (and the cap's) zero = this pose
+    + and - held pad_home_ms   -> HOME (off in the launcher)
+    head tilt (the stick)      -> arrows, exactly like the cap's head (on_deg, flips, repeat)
+
+The stick steers only while a pad is connected and no cap is (a stick alone, held in
+the hand, must not move the menu).  Its zero pose is kept in State "capkit_zero".
+Buttons held on the pad when an app starts are ignored until they are let go, so the
++ that launched an app does not press B in it.
 """
 
 import time
 
-__version__ = "1.0"
+__version__ = "1.1"
 
 DEFAULTS = {
     # user settings (Cap Setup)
@@ -46,6 +62,8 @@ DEFAULTS = {
     "invert_y": False,
     "repeat_ms": 300,       # auto-repeat of a held head direction; 0 = off
     "home_s": 2,            # long puff -> HOME; 0 = off
+    "pad": True,            # Qw/ST Pad buttons
+    "tilt": True,           # with the pad and no cap: head tilt from the Multi-Sensor Stick
     # app quirks (cap.json)
     "diagonals": False,     # both axes at once (drawing, flying); else the larger one wins
     "repeat": True,         # the app wants auto-repeat at all
@@ -54,13 +72,18 @@ DEFAULTS = {
     "sip": "B",
     "puff": "B",
     "recenter": "double_sip",
-    "home": True,           # the long-puff HOME gesture (off in the launcher)
+    "home": True,           # the long-puff / + and - HOME gestures (off in the launcher)
+    "plus": "B",            # pad + (any of A B C UP DOWN, or None)
+    "minus": "B",           # pad - (the launcher: None)
+    "recal_ms": 1500,       # pad - held this long: recentre
+    "pad_home_ms": 3000,    # pad + and - held this long: HOME (1 s reset apps by accident)
     # link
     "addr": None,           # None: search 0x64-0x67 (the standard block), then 0x42 (today's cap)
     "poll_ms": 40,
     "xy_range_deg": 30,     # must match the Pico's i2c_target_xy_range_deg
 }
-USER_KEYS = ("enabled", "head", "on_deg", "invert_x", "invert_y", "repeat_ms", "home_s")
+USER_KEYS = ("enabled", "head", "on_deg", "invert_x", "invert_y", "repeat_ms", "home_s", "pad", "tilt")
+PAD_DIR = {"up": "UP", "down": "DOWN", "left": "A", "right": "C"}
 LIB_DIR = "/system/lib"
 SDA_PIN, SCL_PIN, FREQ, TIMEOUT_US = 4, 5, 100_000, 50_000
 RETRY_MS = 1000
@@ -70,6 +93,7 @@ ARM_WAIT_MS = 2000      # head still off-centre this long after an app starts: r
 SIP, PUFF, DOUBLE_SIP, DOUBLE_PUFF = 0x01, 0x02, 0x04, 0x08
 
 _kit = None
+_bus = None
 
 
 def _log(msg):
@@ -97,6 +121,60 @@ def save_user(s):
         return False
 
 
+def _lib():
+    import sys
+    if LIB_DIR not in sys.path:
+        sys.path.append(LIB_DIR)
+
+
+def _shared_i2c():
+    """One I2C0 object for the cap, the pad and the stick."""
+    global _bus
+    if _bus is None:
+        from machine import I2C, Pin
+        _bus = I2C(0, sda=Pin(SDA_PIN), scl=Pin(SCL_PIN), freq=FREQ, timeout=TIMEOUT_US)
+    return _bus
+
+
+def load_zero():
+    z = {"g0": None}
+    try:
+        from badgeware import State
+        State.load("capkit_zero", z)
+    except Exception:        # noqa: BLE001
+        pass
+    g0 = z.get("g0")
+    return tuple(g0) if g0 and len(g0) == 3 else None
+
+
+def save_zero(g0):
+    try:
+        from badgeware import State
+        State.save("capkit_zero", {"g0": list(g0)})
+    except Exception as e:   # noqa: BLE001
+        _log("stick zero not saved: %s" % e)
+
+
+def _make_pad():
+    try:
+        _lib()
+        from qwstpad_badge import Pad
+        return Pad(_shared_i2c())
+    except Exception as e:   # noqa: BLE001
+        _log("pad off: %s" % e)
+        return None
+
+
+def _make_stick():
+    try:
+        _lib()
+        import stick_tilt
+        return stick_tilt.Stick(_shared_i2c())
+    except Exception as e:   # noqa: BLE001
+        _log("stick off: %s" % e)
+        return None
+
+
 def _load_app(app_dir):
     if not app_dir:
         return {}
@@ -119,14 +197,9 @@ class _Link:
         self._next_try = 0
         self._misses = 0
         try:
-            import sys
-            if LIB_DIR not in sys.path:
-                sys.path.append(LIB_DIR)
+            _lib()
             from sipnpuff_badge import SipNPuff
-            if i2c is None:
-                from machine import I2C, Pin
-                i2c = I2C(0, sda=Pin(SDA_PIN), scl=Pin(SCL_PIN), freq=FREQ, timeout=TIMEOUT_US)
-            self.snp = SipNPuff(i2c, addr)
+            self.snp = SipNPuff(i2c if i2c is not None else _shared_i2c(), addr)
         except Exception as e:   # noqa: BLE001
             _log("cap link off: %s" % e)
 
@@ -179,9 +252,14 @@ class _Axis:
 class CapBadge:
     """Stands in for the Badgeware `badge` object: real buttons OR cap events."""
 
-    def __init__(self, real, link=None):
+    def __init__(self, real, link=None, pad=None, stick=None):
         self._real = real
         self._link = link
+        self._pad = pad
+        self._stick = stick
+        self._g0 = None          # the stick's rest reading (zero pose), in g
+        self._tilt = None        # the stick's (roll, pitch) from the last poll
+        self._g = None           # the stick's last reading
         self.cfg = dict(DEFAULTS)
         self.app = None
         self._b = {}
@@ -199,6 +277,11 @@ class CapBadge:
         self._puff_since = None
         self._armed = False
         self._arm_since = None
+        self._pad_down = set()   # badge buttons the pad holds now
+        self._pad_block = None   # pad buttons held at start: ignored until let go
+        self._minus_since = None
+        self._recal_done = False
+        self._chord_since = None
 
     # -- setup -----------------------------------------------------------
     def configure(self, app_dir=None, force=False, **over):
@@ -209,6 +292,8 @@ class CapBadge:
         if force:
             cfg["enabled"] = True
             cfg["head"] = True
+            cfg["pad"] = True
+            cfg["tilt"] = True
         self.cfg = cfg
         self.app = app_dir
         self._b = {}
@@ -217,6 +302,8 @@ class CapBadge:
         self._reset_state()
         if cfg["enabled"] and self._link is None:
             self._link = _Link(cfg["addr"])
+        if cfg["pad"] and self._pad is None:
+            self._pad = _make_pad()
         return self
 
     def _reset_state(self):
@@ -232,23 +319,57 @@ class CapBadge:
         self._x.state = 0
         self._y.state = 0
         self._frame = None
+        self._pad_down = set()
+        self._pad_block = None
+        self._minus_since = None
+        self._recal_done = False
+        self._chord_since = None
+        self._tilt = None
+
+    @property
+    def cap_alive(self):
+        return self._link is not None and self._link.last is not None
+
+    @property
+    def pad_alive(self):
+        return self._pad is not None and self._pad.alive
+
+    @property
+    def stick_alive(self):
+        return self._tilt is not None
 
     @property
     def alive(self):
-        return self._link is not None and self._link.last is not None
+        """the cap or the pad is connected (the launcher's plus by the battery)"""
+        return self.cap_alive or self.pad_alive
+
+    @property
+    def pad_held(self):
+        """pad button names held now (for Cap Setup's live view)"""
+        return self._pad.held if self.pad_alive else None
+
+    def _stick_on(self):
+        c = self.cfg
+        return c["pad"] and c["tilt"] and self.pad_alive and not self.cap_alive
 
     @property
     def report(self):
         return self._link.last if self._link is not None else None
 
     def head_deg(self):
-        """(yaw, pitch) in degrees after the flips, or None."""
-        r = self.report
-        if r is None or not r["xy_valid"] or r["relative"]:
+        """(x, y) in degrees after the flips -- from the cap (yaw, pitch) or, with the pad
+        and no cap, the stick (roll, pitch) -- or None."""
+        if self.cap_alive:
+            r = self.report
+            if r is None or not r["xy_valid"] or r["relative"]:
+                return None
+            k = self.cfg["xy_range_deg"] / 32767.0
+            x = r["x"] * k
+            y = r["y"] * k
+        elif self._tilt is not None and self._stick_on():
+            x, y = self._tilt
+        else:
             return None
-        k = self.cfg["xy_range_deg"] / 32767.0
-        x = r["x"] * k
-        y = r["y"] * k
         if self.cfg["invert_x"]:
             x = -x
         if self.cfg["invert_y"]:
@@ -258,6 +379,10 @@ class CapBadge:
     def recenter(self):
         if self._link is not None:
             self._link.recenter()
+        if self._g is not None:
+            self._g0 = self._g
+            self._tilt = (0.0, 0.0)
+            save_zero(self._g0)
         self._x.state = 0
         self._y.state = 0
 
@@ -286,32 +411,42 @@ class CapBadge:
         for b in self._r:               # a quick sip: held for one frame, released now
             self._held.discard(b)
         cfg = self.cfg
-        if not cfg["enabled"] or self._link is None:
-            return
         if time.ticks_diff(now, self._next_poll) >= 0:
             self._next_poll = time.ticks_add(now, cfg["poll_ms"])
-            r = self._link.poll(now)
-            if r is not None:
-                self._from_report(r, now)
-            elif self._link.last is None:
-                self._drop_all()
+            if cfg["enabled"] and self._link is not None:
+                r = self._link.poll(now)
+                if r is not None:
+                    self._from_report(r, now)
+                elif self._link.last is None:
+                    # no cap: let go of sip/puff, and of the head unless the stick has it
+                    self._drop_all(keep_head=self._stick_on())
+            if self._stick_on():
+                self._from_stick(now)
+            elif self._tilt is not None:
+                self._tilt = None
+                if not self.cap_alive:
+                    self._drop_all()
+        if cfg["pad"] and self._pad is not None:
+            self._from_pad(now)
         self._repeat(now)
 
-    def _drop_all(self):
+    def _drop_all(self, keep_head=False):
         for b in self._held:
             self._r.add(b)
+        self._held = set()
+        self._puff_since = None
+        if keep_head:
+            return
         for b in self._hdirs:
             self._r.add(b)
-        self._held = set()
         self._hdirs = {}
         self._rep = {}
         self._puff_since = None
         self._armed = False
         self._arm_since = None
 
-    def _from_report(self, r, now):
+    def _head_axes(self):
         cfg = self.cfg
-        held, pressed = r["held"], r["pressed"]
         head = self.head_deg() if cfg["head"] else None
         if head is not None:
             dx = self._x.update(head[0], cfg["on_deg"])
@@ -319,26 +454,62 @@ class CapBadge:
         else:
             dx = dy = 0
             self._x.state = self._y.state = 0
-        if not self._armed:
-            # wait for a neutral cap; drop whatever was latched before this app
-            if held & (SIP | PUFF):
-                return
-            if dx or dy:
+        return head, dx, dy
+
+    def _arm(self, busy, dx, dy, now):
+        """True once the inputs have been neutral since this app started."""
+        if self._armed:
+            return True
+        # wait for a neutral cap; drop whatever was latched before this app
+        if busy:
+            return False
+        if dx or dy:
                 # A head that stays off-centre (a stale zero pose, or the cap put on
                 # after it started) would never read neutral, and this wait would
                 # also swallow the double-sip recentre: a deadlock seen on the badge
                 # 2026-12-04. After ARM_WAIT_MS, take this pose as the centre.
                 # Arming still waits for the neutral read that follows (the cap
                 # applies a recentre a frame or two later).
-                if self._arm_since is None:
-                    self._arm_since = now
-                elif time.ticks_diff(now, self._arm_since) >= ARM_WAIT_MS:
-                    _log("head off-centre at start: recentred")
-                    self.recenter()
-                    self._arm_since = now
-                return
-            self._arm_since = None
-            self._armed = True
+            if self._arm_since is None:
+                self._arm_since = now
+            elif time.ticks_diff(now, self._arm_since) >= ARM_WAIT_MS:
+                _log("head off-centre at start: recentred")
+                self.recenter()
+                self._arm_since = now
+            return False
+        self._arm_since = None
+        self._armed = True
+        return False
+
+    def _from_stick(self, now):
+        g = self._stick_read()
+        if g is None:
+            return
+        if self._g0 is None:
+            self._g0 = load_zero() or g
+        import stick_tilt
+        self._tilt = stick_tilt.angles(g, self._g0)
+        head, dx, dy = self._head_axes()
+        if not self._arm(False, dx, dy, now):
+            return
+        self._apply_head(head, dx, dy, now)
+
+    def _stick_read(self):
+        if self._stick is None:
+            self._stick = _make_stick()
+            if self._stick is None:
+                self.cfg["tilt"] = False
+                return None
+        g = self._stick.accel()
+        if g is not None:
+            self._g = g
+        return g
+
+    def _from_report(self, r, now):
+        cfg = self.cfg
+        held, pressed = r["held"], r["pressed"]
+        head, dx, dy = self._head_axes()
+        if not self._arm(held & (SIP | PUFF), dx, dy, now):
             return
         # gestures
         if pressed & DOUBLE_SIP and cfg["recenter"] == "double_sip":
@@ -372,7 +543,11 @@ class CapBadge:
             if b not in down and b not in hit:
                 self._r.add(b)
         self._held = down | hit
-        # head -> arrows
+        self._apply_head(head, dx, dy, now)
+
+    def _apply_head(self, head, dx, dy, now):
+        """head -> arrows"""
+        cfg = self.cfg
         if dx and dy and not cfg["diagonals"]:
             if abs(head[0]) >= abs(head[1]):
                 dy = 0
@@ -394,6 +569,57 @@ class CapBadge:
                 self._p.add(b)
                 if cfg["repeat"] and cfg["repeat_ms"]:
                     self._rep[b] = time.ticks_add(now, cfg["repeat_delay_ms"])
+
+    def _from_pad(self, now):
+        cfg = self.cfg
+        names = self._pad.poll(now)
+        if names is None:                    # no pad (or just lost): let go of everything
+            for b in self._pad_down:
+                self._r.add(b)
+            self._pad_down = set()
+            self._pad_block = None
+            self._minus_since = self._chord_since = None
+            return
+        if self._pad_block is None:
+            self._pad_block = set(names)     # held as the app started: ignore until let go
+        self._pad_block &= names
+        live = names - self._pad_block
+        plus, minus = "+" in live, "-" in live
+        # + and - together: HOME
+        if plus and minus:
+            if self._chord_since is None:
+                self._chord_since = now
+            elif cfg["home"] and time.ticks_diff(now, self._chord_since) >= cfg["pad_home_ms"]:
+                _log("+ and - held: HOME")
+                self._home()
+        else:
+            self._chord_since = None
+        # - held alone: recentre, once per hold
+        if minus and not plus:
+            if self._minus_since is None:
+                self._minus_since = now
+            elif not self._recal_done and time.ticks_diff(now, self._minus_since) >= cfg["recal_ms"]:
+                _log("- held: recentred")
+                self.recenter()
+                self._recal_done = True
+        else:
+            self._minus_since = None
+            self._recal_done = False
+        # buttons
+        want = set()
+        for n in live:
+            d = _pad_dir(n)
+            key = PAD_DIR[d] if d else cfg["plus"] if n == "+" else cfg["minus"] if n == "-" else None
+            b = self._b.get(key) if key else None
+            if b is not None:
+                want.add(b)
+        for b in want:
+            if b not in self._pad_down:
+                self._p.add(b)
+        for b in self._pad_down:
+            if b not in want:
+                self._r.add(b)
+        self._pad_down = want
 
     def _repeat(self, now):
         step = self.cfg["repeat_ms"]
@@ -434,8 +660,11 @@ class CapBadge:
             for x in self._hdirs:
                 if x not in out and self._head_held(x):
                     out.append(x)
+            for x in self._pad_down:
+                if x not in out:
+                    out.append(x)
             return out
-        return bool(self._real.held(b)) or b in self._held or self._head_held(b)
+        return bool(self._real.held(b)) or b in self._held or self._head_held(b) or b in self._pad_down
 
     def released(self, b=None):
         self._tick()
@@ -488,6 +717,15 @@ def _builtin(name, *default):
         raise
 
 
+def _pad_dir(name):
+    try:
+        from qwstpad_badge import DIRS
+    except ImportError:
+        _lib()
+        from qwstpad_badge import DIRS
+    return DIRS.get(name)
+
+
 def _button(name):
     return _builtin("BUTTON_" + name, "BUTTON_" + name)
 
@@ -497,15 +735,19 @@ def _real_badge():
     return b._real if isinstance(b, CapBadge) else b
 
 
-def install(app_dir=None, force=False, real=None, link=None, **over):
+def install(app_dir=None, force=False, real=None, link=None, pad=None, stick=None, **over):
     """Wrap the badge for this app; returns the stand-in (assign it to `badge`)."""
     global _kit
     if _kit is None:
-        _kit = CapBadge(real if real is not None else _real_badge(), link)
+        _kit = CapBadge(real if real is not None else _real_badge(), link, pad, stick)
     elif real is not None:
         _kit._real = real
     if link is not None:
         _kit._link = link
+    if pad is not None:
+        _kit._pad = pad
+    if stick is not None:
+        _kit._stick = stick
     return _kit.configure(app_dir, force=force, **over)
 
 

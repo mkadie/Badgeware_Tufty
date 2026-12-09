@@ -1,5 +1,36 @@
 # RESTART — read this first
 
+## STATE 2026-12-08 (evening) — Qw/ST Pad + Multi-Sensor Stick input, WORKS on the badge
+
+- Owner asked for a variant without the cap: **Qw/ST Pad (10 buttons) + Multi-Sensor
+  Stick**, tilt as with the cap. Either direction pad navigates (face buttons by
+  position), + selects, − held recentres the IMU; in Bunny Feeding Frenzy + and − throw;
+  in other apps the directions are the arrows and + / − are B. Added without being asked:
+  + and − held 3 s = HOME (like the long puff), off in the launcher and in BFF (both throw;
+  the 1 s chord reset the badge mid-app on 2026-12-08).
+- Code: `badge_apps/lib/qwstpad_badge.py` (driver, 0x21/0x25/0x27; 0x23 is the stick's
+  light sensor), `badge_apps/lib/stick_tilt.py` (tilt flat or standing in the bay),
+  capkit 1.1 (pad + stick sources), Cap Setup (Pad / Stick tilt items, live pad view),
+  launcher plus also for a pad. Game (bunnyfeedingfrenzy badgeware-port): pad in
+  `backend_badge.py`, `MODE_PAD` = TILT in config, bay-mount maths in `aim_imu.py`,
+  `tools/pad_sim.py`. Deploy copies the two new lib files (both scripts).
+- Tested without hardware: badge_apps pytest 37, capkit + pad + stick on unix MicroPython,
+  launcher/Cap Setup smoke, game MicroPython smoke, badge_sim tour, pad_sim, desktop start.
+- **On hardware (owner, 2026-12-08 18:30):** d-pad menu, + launches, − held recentres,
+  head tilt right way with NO flips (stick hanging vertically from the brim in front of
+  the eyes, PCB facing the eye, long side left-right, connectors left/right), BFF plays
+  ("game works") at 41 fps mean (23–44; the cap path ran ~22). + and − held 1 s reset the
+  badge mid-app -> fixed (3857170 / 51d0cf3) and redeployed.
+- **Then (owner):** tilt L/R was reversed in BFF only, and its menus were unreachable by
+  pad. Fixed in 638bcaa: BFF menus step a yellow frame by d-pad, + picks, short − goes
+  back (− on the title leaves the game), hints say +; AIM FLIP now has a TILT pair and a
+  HEAD pair (the old shared flip, likely set for the cap, stays with HEAD). If tilt is
+  still reversed: Settings -> FLIP L/R (shows the tilt pair in TILT mode).
+  **Deployed and owner-confirmed "all works" 2026-12-08** (menus, tilt, − back).
+- **Still unchecked:** ABXY positions, the stick in the bay itself, LED 1, the 3 s HOME
+  chord in a stock app. Deploy: double-tap RESET, `badge_apps/tools/deploy_cap_apps.sh --mount
+  /media/arduino/TUFTY` and `bunnyfeedingfrenzy/tools/deploy.sh --mount ...`, eject, RESET.
+
 ## STATE 2026-12-08 — cap mount added (`cap_mount/`)
 
 - The printed cap-brim HUD mount is in `cap_mount/`; `cap_mount/HANDOFF.md` has its state, rebuild steps and open items (print/fit, 2 videos, Printables upload by 2026-12-08).
@@ -216,7 +247,9 @@ is off; that sensor is being dropped anyway -- the LPS28 does sip and puff.
 
 A/C/UP/DOWN aim (hold to speed up) · B = click/throw · A+C pause · UP+DOWN recentre ·
 HOME or title QUIT = launcher. Cap: sip or puff = B, double puff = pause. Name entry: UP/DOWN letter,
-C next, A back, B save.
+C next, A back, B save. Qw/ST Pad: either direction pad = arrows, + or − = B, − held = recentre,
++ and − held 3 s = HOME in the other apps (in the game they just throw).
+In BFF's menus: d-pad steps, + picks, − back (title: leave the game).
 
 ## Next (needs the devices on the bench)
 

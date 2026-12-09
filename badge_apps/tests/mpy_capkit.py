@@ -83,6 +83,70 @@ assert kit.ticks == bd.ticks and kit.ticks_delta == 16 and kit.battery_level() =
 assert kit.extra == 7                 # __getattr__ pass-through
 print("capkit OK under MicroPython")
 
+
+# pad + stick, with the real driver over a fake TCA9555 and the real tilt maths
+import qwstpad_badge as qp
+import stick_tilt
+
+
+class Bus:
+    def __init__(self):
+        self.regs = {}
+        self.down = set()
+
+    def writeto_mem(self, a, reg, data):
+        if a != 0x21:
+            raise OSError(19)
+        self.regs[reg] = data[0] | (data[1] << 8)
+
+    def readfrom_mem(self, a, reg, n):
+        if a != 0x21:
+            raise OSError(19)
+        v = 0
+        for name in self.down:
+            v |= 1 << qp.BITS[name]
+        return bytes((v & 0xFF, v >> 8))
+
+
+class Stick:
+    g = (0.0, 0.0, 1.0)
+
+    def accel(self):
+        return self.g
+
+
+bus = Bus()
+pad = qp.Pad(bus, clock=clk)
+stick = Stick()
+capkit._kit = None
+capkit.load_zero = lambda: None
+capkit.save_zero = lambda g0: None
+link2 = Link()
+kit = capkit.install(None, real=bd, link=link2, pad=pad, stick=stick)
+
+
+def pframe():
+    clk.t += 50
+    bd.ticks = clk.t
+    return kit.pressed("BUTTON_B")
+
+
+pframe()
+pframe()
+bus.down = {"X"}
+pframe()
+assert kit.pressed("BUTTON_UP") and kit.held("BUTTON_UP"), "pad X = up"
+bus.down = {"+"}
+assert pframe() and not kit.held("BUTTON_UP")
+bus.down = set()
+pframe()
+stick.g = (0.0, -0.34, 0.94)          # about 20 deg right
+pframe()
+assert kit.held("BUTTON_C"), kit.head_deg()
+r, p = stick_tilt.angles((1.0, 0.0, 0.0), (0.94, 0.0, -0.34))
+assert -1 < r < 1 and -21 < p < -19, p     # toward +Z from the bay pose = nod up
+print("capkit pad + stick OK under MicroPython")
+
 # every generated app must at least compile under MicroPython
 import os
 root = sys.argv[2]
@@ -95,6 +159,7 @@ for app in sorted(os.listdir(root)):
                 # the unix build has no native emitter; the badge does
                 compile(fh.read().replace("@micropython.native", ""), p, "exec")
             n += 1
-with open(sys.argv[1] + "/capkit.py") as fh:
-    compile(fh.read(), "capkit.py", "exec")
-print("compiled", n, "app files + capkit")
+for lib in ("capkit.py", "qwstpad_badge.py", "stick_tilt.py"):
+    with open(sys.argv[1] + "/" + lib) as fh:
+        compile(fh.read(), lib, "exec")
+print("compiled", n, "app files + capkit, qwstpad_badge, stick_tilt")

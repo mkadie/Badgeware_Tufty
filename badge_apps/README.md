@@ -19,6 +19,9 @@ repeats every 0.3 s.
 
 ## Without the cap: Qw/ST Pad + Multi-Sensor Stick
 
+(Player's guide: [`docs/pad_and_stick.md`](../docs/pad_and_stick.md). Screenshot of Cap
+Setup: `python3 tools/cap_setup_shot.py ../docs/screenshots`.)
+
 The same layer also runs every app from Pimoroni's **Qw/ST Pad** (10 buttons) with the
 **Multi-Sensor Stick** for head tilt, both on the badge's Qw/ST port (badge → stick →
 pad, the stick in the stick bay or flat on the brim). The cap's buttons keep working
@@ -121,8 +124,9 @@ micropython tests/mpy_smoke_apps.py $PWD ../backups/tufty-20261203-163016   # Ca
 * `pressed()` with no arguments is assumed to return a container.
 * Head steering needs the cap's IMU, which is still unproven (RESTART.md).
 * Sense calls `I2C()` itself and may re-clock the bus to 400 kHz under the cap.
-* Pad + stick (2026-12-08): nothing seen on hardware yet. Unchecked: the face buttons'
-  positions (X top, B bottom, Y left, A right), the stick's signs standing in the bay,
-  whether a pad poll every frame costs the game fps, and the pad's LED 1 lighting.
+* Pad + stick (2026-12-08): works on the badge (menus, + launch, − recentre, tilt with
+  the stick hanging in front of the eyes, the game at ~41 fps). Unchecked: the face
+  buttons' positions (X top, B bottom, Y left, A right), the stick in the bay, the pad's
+  LED 1, and the 3 s + and − HOME in a stock app.
 * Each poll may wait out the Pico's clock stretch. The game lost fps this way, so
   capkit polls at most every 40 ms.

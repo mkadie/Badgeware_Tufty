@@ -1,5 +1,13 @@
 # RESTART — read this first
 
+## STATE 2026-12-09 — player guides with screenshots; BFF advanced bunnies on by default
+
+- `docs/bunny_feeding_frenzy.md`, `docs/pad_and_stick.md`, `docs/sipnpuff_cap.md`, linked
+  from README.md; screenshots in `docs/screenshots/` from `bunnyfeedingfrenzy/tools/doc_shots.py`
+  and `badge_apps/tools/cap_setup_shot.py` (simulated: real game art, stand-in font).
+- Game d0e1d2d: ADVANCED_BUNNIES on by default on the badge (one-time switch-on for older
+  badge settings files). **Not deployed to the badge yet.**
+
 ## STATE 2026-12-08 (evening) — Qw/ST Pad + Multi-Sensor Stick input, WORKS on the badge
 
 - Owner asked for a variant without the cap: **Qw/ST Pad (10 buttons) + Multi-Sensor

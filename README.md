@@ -8,6 +8,18 @@ Contest: Printables "Pimoroni Badgeware Cyberdecks" —
 <https://www.printables.com/contest/536-pimoroni-badgeware-cyberdecks>. **Entries close
 2026-12-09 23:59 UTC** (15:59 Pacific). Software "done" target: Sunday 2026-12-06.
 
+## Guides
+
+| | |
+|---|---|
+| [**How to play Bunny Feeding Frenzy**](docs/bunny_feeding_frenzy.md): rules, advanced bunnies and clouds, controls for every input, settings | ![Bunny Feeding Frenzy on the badge](docs/screenshots/bff_play.png) |
+| [**Button pad + head tilt**](docs/pad_and_stick.md): Qw/ST Pad and Multi-Sensor Stick, no sip-and-puff needed | ![Cap Setup with the pad and stick](docs/screenshots/cap_setup_pad.png) |
+| [**Sip-N-Puff cap**](docs/sipnpuff_cap.md): breath and head pointing over I2C, wiring, cap settings | ![Cap Setup with the cap](docs/screenshots/cap_setup_cap.png) |
+
+The printed cap mount has its own guide: [`cap_mount/docs/README.md`](cap_mount/docs/README.md),
+with assembly PDFs for the [zip-tie](cap_mount/docs/assembly_guide_zip_ties.pdf) and
+[screw-on](cap_mount/docs/assembly_guide_screws.pdf) versions.
+
 ## Layout
 
 | path | what | branch |

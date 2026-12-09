@@ -6,7 +6,7 @@
 #
 # Double-tap RESET for disk mode first; pass --mount explicitly (the Pico's
 # CIRCUITPY drive may be mounted too).  Installs:
-#   lib/capkit.py, lib/sipnpuff_badge.py       -> /system/lib
+#   lib/capkit.py, qwstpad_badge.py, stick_tilt.py, sipnpuff_badge.py -> /system/lib
 #   apps/<app>/__init__.py + cap.json           over the stock app (assets untouched)
 #   apps/menu/__init__.py, app.py               the launcher with the plus marks
 #   apps/cap_setup/                             the settings app
@@ -35,7 +35,7 @@ if [ -n "$RESTORE" ]; then
     a=$(basename "$d")
     rm -f "$MOUNT/apps/$a/cap.json"
   done
-  rm -rf "$MOUNT/apps/cap_setup" "$MOUNT/lib/capkit.py"
+  rm -rf "$MOUNT/apps/cap_setup" "$MOUNT/lib/capkit.py" "$MOUNT/lib/qwstpad_badge.py" "$MOUNT/lib/stick_tilt.py"
   sync
   echo "stock files restored from $RESTORE (lib/sipnpuff_badge.py left; the game ships its own)"
   exit 0
@@ -54,7 +54,7 @@ done
 echo "backed up $n badge files to $BACK"
 
 mkdir -p "$MOUNT/lib"
-cp "$HERE/lib/capkit.py" "$DRIVER" "$MOUNT/lib/"
+cp "$HERE/lib/capkit.py" "$HERE/lib/qwstpad_badge.py" "$HERE/lib/stick_tilt.py" "$DRIVER" "$MOUNT/lib/"
 for d in "$HERE"/apps/*/; do
   a=$(basename "$d")
   mkdir -p "$MOUNT/apps/$a"

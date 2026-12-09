@@ -1,5 +1,24 @@
 # RESTART — read this first
 
+## STATE 2026-12-08 (evening) — Qw/ST Pad + Multi-Sensor Stick input, NOT on the badge yet
+
+- Owner asked for a variant without the cap: **Qw/ST Pad (10 buttons) + Multi-Sensor
+  Stick**, tilt as with the cap. Either direction pad navigates (face buttons by
+  position), + selects, − held recentres the IMU; in Bunny Feeding Frenzy + and − throw;
+  in other apps the directions are the arrows and + / − are B. Added without being asked:
+  + and − held 1 s = HOME (like the long puff), off in the launcher.
+- Code: `badge_apps/lib/qwstpad_badge.py` (driver, 0x21/0x25/0x27; 0x23 is the stick's
+  light sensor), `badge_apps/lib/stick_tilt.py` (tilt flat or standing in the bay),
+  capkit 1.1 (pad + stick sources), Cap Setup (Pad / Stick tilt items, live pad view),
+  launcher plus also for a pad. Game (bunnyfeedingfrenzy badgeware-port): pad in
+  `backend_badge.py`, `MODE_PAD` = TILT in config, bay-mount maths in `aim_imu.py`,
+  `tools/pad_sim.py`. Deploy copies the two new lib files (both scripts).
+- Tested without hardware: badge_apps pytest 37, capkit + pad + stick on unix MicroPython,
+  launcher/Cap Setup smoke, game MicroPython smoke, badge_sim tour, pad_sim, desktop start.
+- **Unchecked on hardware:** ABXY positions, the stick's signs in the bay, pad fps cost,
+  LED 1. Deploy: double-tap RESET, `badge_apps/tools/deploy_cap_apps.sh --mount
+  /media/arduino/TUFTY` and `bunnyfeedingfrenzy/tools/deploy.sh --mount ...`, eject, RESET.
+
 ## STATE 2026-12-08 — cap mount added (`cap_mount/`)
 
 - The printed cap-brim HUD mount is in `cap_mount/`; `cap_mount/HANDOFF.md` has its state, rebuild steps and open items (print/fit, 2 videos, Printables upload by 2026-12-08).
@@ -216,7 +235,8 @@ is off; that sensor is being dropped anyway -- the LPS28 does sip and puff.
 
 A/C/UP/DOWN aim (hold to speed up) · B = click/throw · A+C pause · UP+DOWN recentre ·
 HOME or title QUIT = launcher. Cap: sip or puff = B, double puff = pause. Name entry: UP/DOWN letter,
-C next, A back, B save.
+C next, A back, B save. Qw/ST Pad: either direction pad = arrows, + or − = B, − held = recentre,
++ and − held = HOME.
 
 ## Next (needs the devices on the bench)
 

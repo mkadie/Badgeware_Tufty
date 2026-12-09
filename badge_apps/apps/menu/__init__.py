@@ -9,10 +9,11 @@ os.chdir("/system/apps/menu")
 
 import ui
 
-# Sip-N-Puff cap drives the menu too (no long-puff HOME here: this is home)
+# Sip-N-Puff cap or Qw/ST Pad drives the menu too (no HOME gesture here: this is home;
+# pad + launches, pad - only recentres when held)
 try:
     import capkit
-    badge = capkit.install("/system/apps/menu", home=False)
+    badge = capkit.install("/system/apps/menu", home=False, minus=None)
 except Exception as _caperr:   # no capkit: the plain buttons, as stock
     print("[capkit] not loaded:", _caperr)
 
@@ -58,7 +59,7 @@ def update():
     screen.font = title_font
     ui.draw_header()
 
-    # a plus left of the battery while the Sip-N-Puff cap is connected
+    # a plus left of the battery while the Sip-N-Puff cap or a Qw/ST Pad is connected
     if getattr(badge, "alive", False):
         screen.pen = ui.phosphor
         screen.rectangle(127, 7, 6, 2)

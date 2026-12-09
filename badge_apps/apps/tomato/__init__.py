@@ -1,4 +1,4 @@
-# Sip-N-Puff cap: head turns = arrow buttons, sip/puff = B, long puff = HOME.
+# Sip-N-Puff cap or Qw/ST Pad + stick: head = arrow buttons, sip/puff/+/- = B, long puff or +- = HOME.
 # Added by Badgeware_Tufty/badge_apps/tools/make_cap_apps.py; see /system/lib/capkit.py.
 import sys as _capsys
 if "/system/lib" not in _capsys.path:

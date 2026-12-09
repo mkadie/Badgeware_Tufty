@@ -1,11 +1,13 @@
-# Cap Setup -- settings and a live view for the Sip-N-Puff cap (capkit).
+# Cap Setup -- settings and a live view for the Sip-N-Puff cap, or the Qw/ST Pad +
+# Multi-Sensor Stick (capkit).
 #
-# UP / DOWN (or tilt the head) pick a line, A / C (or turn the head) change it,
-# B (or sip / puff) toggles it or, on "Recentre", sets the head's zero pose.
+# UP / DOWN (or tilt the head, or a pad's up/down) pick a line, A / C (or turn the
+# head, or a pad's left/right) change it, B (sip / puff / pad +) toggles it or, on
+# "Recentre", sets the head's zero pose (holding pad - does that anywhere).
 # Settings are saved at once (badgeware State "capkit") and apply to every app
-# with a cap.json -- the ones with a plus on the launcher.  The cap always
-# works here, even with "Cap" or "Head" switched off, so you can switch them
-# back on.  A long puff leaves, like HOME.
+# with a cap.json -- the ones with a plus on the launcher.  The cap, pad and
+# stick always work here, even switched off, so you can switch them back on.
+# A long puff, or pad + and - held together, leaves, like HOME.
 APP_DIR = "/system/apps/cap_setup"
 
 import os
@@ -41,8 +43,11 @@ ITEMS = [
     ("Flip U/D", "invert_y", [False, True], lambda v: "yes" if v else "no"),
     ("Repeat", "repeat_ms", [0, 450, 300, 150], lambda v: {0: "off", 450: "slow", 300: "med", 150: "fast"}.get(v, str(v))),
     ("Exit puff", "home_s", [0, 1, 2, 3, 4], lambda v: "off" if not v else "%d s" % v),
-    ("Recentre", None, None, lambda v: "sip"),
+    ("Pad", "pad", [True, False], lambda v: "ON" if v else "OFF"),
+    ("Stick tilt", "tilt", [True, False], lambda v: "ON" if v else "OFF"),
+    ("Recentre", None, None, lambda v: "sip / +"),
 ]
+ROWS = 8            # lines that fit; the list scrolls past them
 sel = 0
 note = ""
 note_until = 0
@@ -58,7 +63,7 @@ def change(step):
     cur = user[key]
     i = values.index(cur) if cur in values else 0
     user[key] = values[(i + step) % len(values)]
-    if key not in ("enabled", "head"):          # the cap stays on in here
+    if key not in ("enabled", "head", "pad", "tilt"):    # the inputs stay on in here
         badge.cfg[key] = user[key]
     capkit.save_user(user)
     note, note_until = "saved", badge.ticks + 1000
@@ -82,7 +87,7 @@ def draw_live(x, y, w):
         hy = max(-30, min(30, head[1])) * k
         screen.pen = HOT
         screen.shape(shape.circle(x + half + hx, y + half + hy, 3))
-    # buttons the cap is pressing right now
+    # buttons the cap / pad is pressing right now
     names = []
     for n in ("A", "C", "UP", "DOWN", "B"):
         if badge.held(capkit._button(n)):
@@ -97,6 +102,10 @@ def draw_live(x, y, w):
     screen.text("PUFF", x + w - screen.measure_text("PUFF")[0], y + w + 2)
     screen.pen = INK
     screen.text(" ".join(names), x, y + w + 12)
+    pad = badge.pad_held
+    if pad is not None:
+        screen.pen = HOT if pad else DIM
+        screen.text("pad " + ("".join(n for n in "UDLRXBYA+-" if n in pad) or "-"), x, y + w + 22)
 
 
 def update():
@@ -120,17 +129,22 @@ def update():
     screen.pen = INK
     screen.text("Cap Setup", 4, 1)
     screen.font = SMALL
-    if badge.alive:
+    if badge.cap_alive:
         screen.pen = HOT
         status = "cap connected"
+    elif badge.pad_alive:
+        screen.pen = HOT
+        status = "pad + stick" if badge.stick_alive else "pad, no stick"
     else:
         screen.pen = WARN
-        status = "no cap (0x42)"
+        status = "no cap or pad"
     w, _ = screen.measure_text(status)
     screen.text(status, screen.width - w - 4, 4)
 
     y = 20
-    for i, (label, key, values, show) in enumerate(ITEMS):
+    top = max(0, min(sel - ROWS // 2, len(ITEMS) - ROWS))
+    for i in range(top, min(len(ITEMS), top + ROWS)):
+        label, key, values, show = ITEMS[i]
         if i == sel:
             screen.pen = SEL
             screen.shape(shape.rounded_rectangle(2, y - 1, 104, 11, 3))
@@ -149,7 +163,7 @@ def update():
         screen.pen = HOT
         hint = note
     else:
-        hint = "sip = set   long puff = exit"
+        hint = "sip/+ = set   long puff/+- = exit"
     w, _ = screen.measure_text(hint)
     screen.text(hint, max(2, (screen.width - w) / 2), screen.height - 11)
 

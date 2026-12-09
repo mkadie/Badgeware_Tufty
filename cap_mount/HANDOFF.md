@@ -34,8 +34,9 @@ this file is where things stand and what is left.
   `boom_assembly` now shows the bay on the badge.
 - **Accessories:** Multi-Sensor Stick sled and Qw/ST Pad holder (`cad/accessories.py`), closed
   stick bay with press-fit cover (`cad/stick_bay.py`).
-- **Every screw hole is the Chordasaurus self-tapping M3 cavity** (`cad/selftap.py`), so there are
-  no nuts, nylocks or inserts. Lock screws: 4 × M3 × 10. Badge to cradle: 2 × M3 × 12 (× 14 with the stick bay on it). Pitch: M3 × 20. Tilt: M3 × 30. Screw-on
+- **Every screw hole is the Chordasaurus self-tapping M3 cavity** (`cad/selftap.py`; credit: Thomas
+  Sanladerer, Made with Layers, https://www.youtube.com/@MadeWithLayers), so there are
+  no inserts. Lock screws: 4 × M3 × 10. Badge to cradle: 2 × M3 × 12 (× 14 with the stick bay on it). Pitch: M3 × 30 + nut. Tilt: M3 × 35 (or × 40) + nut (changed from M3 × 20 / × 30 with no nut after the first assembly). Screw-on
   brim: 4 × M3 × 12 (brim 1.5-4.5 mm) or × 14 (3.5-6.5 mm). Pad holder stays M2.5 into 2.2 mm holes
   (the pad's holes are M2.5). The cradle knuckle and the stick bay ears are plain clearance holes.
 - `printables_listing.md` (paste-ready text) and `videos.md` (two 60 s shot lists) are in `docs/`.

@@ -67,7 +67,8 @@ def badge_frame_parts(badge):
     Q["yoke"] = to_badge(b.make_yoke())
     stub = 70.0
     Q["stick"] = to_badge(b.make_stick(stub).translate((0, -stub + 2, b.stick_w_yoke - b.stick_a / 2)))
-    Q["hinge_screw"] = to_badge(ba.bolt_x(0, 0, -b.col + b.cb_h, 30.0))
+    Q["hinge_screw"] = to_badge(ba.bolt_x(0, 0, -b.col + b.cb_h, 35.0))
+    Q["hinge_nut"] = to_badge(ba.nut_x(b.col, 0, 0))
     Q["lock_yoke"] = to_badge(ba.screw_local(-14.0, b.blk_bot + 2 * b.wall + b.sock + 5.0))
     xb = c2.x_out + 2.6
     for i, s in enumerate((1, -1)):
@@ -193,8 +194,9 @@ def build(variant, badge, Q, out):
     label = "zip ties" if not screws else "4 M3 screws"
     sub = "Cap boom HUD mount for the Tufty 2350: one 220 mm stick, brim plates held by %s" % label
     hw = [("2", "M3 × 14 socket head: badge + stick bay into the cradle"),
-          ("1", "M3 × 30: tilt hinge (cradle to yoke)"),
-          ("1", "M3 × 20: pitch screw (root in the base's fork)"),
+          ("1", "M3 × 35 (or × 40): tilt hinge (cradle to yoke)"),
+          ("1", "M3 × 30: pitch screw (root in the base's fork)"),
+          ("2", "M3 nuts: on the ends of the pitch and tilt screws"),
           ("2", "M3 × 10: lock screws (root 1, yoke 1)"),
           ("2", "15 mm pieces of 1.75 mm filament: badge lock pins")]
     if screws:
@@ -209,7 +211,7 @@ def build(variant, badge, Q, out):
     with PdfPages(out) as pdf:
         # ---- cover: finished, plus what to have
         boom_all = ["boom_root", "boom_stick_220", "boom_yoke", "cradle", "badge_envelope", "stick_bay", "stick_bay_cover",
-                    "m3x20_pitch_screw", "m3x30_hinge_screw", "m3x10_lock_root", "m3x10_lock_yoke", "badge_screw_m3x14_1", "badge_screw_m3x14_2"]
+                    "m3x30_pitch_screw", "m3_nut_pitch", "m3x35_hinge_screw", "m3_nut_hinge", "m3x10_lock_root", "m3x10_lock_yoke", "badge_screw_m3x14_1", "badge_screw_m3x14_2"]
         col = {"boom_root": BLUE, "boom_stick_220": WHITE, "boom_yoke": BLUE, "cradle": GREEN, "badge_envelope": GREY,
                "stick_bay": ORANGE, "stick_bay_cover": DARK}
         finished = head_done + [(P[k], col.get(k, STEEL), (0, 0, 0)) for k in boom_all]
@@ -218,7 +220,7 @@ def build(variant, badge, Q, out):
             draw_scene(ax, finished, 22, -128, zoom=1.7)
         page(pdf, "Cap boom: assembly guide", sub, d0, None,
              ["PRINT (every STL already lies in print orientation, no supports):"] + ["  %s × %s" % p for p in prints] +
-             ["", "HARDWARE (M3 socket head; every hole is a self-tapping M3 cavity, the screw cuts its own thread on first insertion, no nuts):"] +
+             ["", "HARDWARE (M3 socket head; every hole is a self-tapping M3 cavity, the screw cuts its own thread on first insertion; only the pitch and tilt screws also take a nut):"] +
              ["  %s %s" % (q + " ×" if q else "  ", t) for q, t in hw] +
              ["", "This guide uses one 220 mm stick with the yoke at its front end: the screen sits about %.0f mm from the eye. "
               "For the designed 35 cm, add the coupler and the 150 stick between root and yoke (see cap_mount/docs/README.md)." % C["D"]],
@@ -265,28 +267,31 @@ def build(variant, badge, Q, out):
 
         # ---- step 2: root, stick, pitch screw
         up, fwd, left = bvec((0, 0, 30), C), bvec((0, 70, 0), C), np.array([-45.0, 0, 0])
-        root, stick, pitch, lock_r = P["boom_root"], P["boom_stick_220"], P["m3x20_pitch_screw"], P["m3x10_lock_root"]
-        items = head_done + [(root, BLUE, up), (stick, WHITE, up + fwd), (pitch, STEEL, left), (lock_r, STEEL, up + bvec((0, 0, 28), C))]
+        root, stick, pitch, lock_r = P["boom_root"], P["boom_stick_220"], P["m3x30_pitch_screw"], P["m3x10_lock_root"]
+        nut_p = P["m3_nut_pitch"]
+        right = -left
+        items = head_done + [(root, BLUE, up), (stick, WHITE, up + fwd), (pitch, STEEL, left), (lock_r, STEEL, up + bvec((0, 0, 28), C)), (nut_p, STEEL, right)]
         piv = np.array([0.0, b.yp, b.zp])
         arrows = [(piv + (-60, 0, 0), piv + (12, 0, 0)), (centre(root, up) + bvec((0, -50, 0), C), centre(root, up) + bvec((0, 30, 0), C)),
                   (centre(lock_r), centre(lock_r, up + bvec((0, 0, 28), C)) + bvec((0, 0, 8), C))]
         labels = [(1, top(root, up, 4, -16)), (2, centre(stick, up + fwd) + bvec((0, 70, 9), C)), (3, piv + (-75, 0, 0)),
-                  (4, top(lock_r, up + bvec((0, 0, 28), C), 6, 0))]
+                  (4, top(lock_r, up + bvec((0, 0, 28), C), 6, 0)), (5, centre(nut_p, right) + (14, 0, 6))]
+        arrows.append((centre(nut_p, right) + (10, 0, 0), piv + (b.ear_out + 3, 0, 0)))
 
         def d2(ax):
             draw_scene(ax, items, 16, -128, zoom=1.75, labels=labels, arrows=arrows)
         page(pdf, "2  Root and stick", sub, d2,
-             [(1, "boom_root"), (2, "boom_stick_220"), (3, "M3 × 20 (pitch screw)"), (4, "M3 × 10 (root lock)")],
+             [(1, "boom_root"), (2, "boom_stick_220"), (3, "M3 × 30 (pitch screw)"), (4, "M3 × 10 (root lock)"), (5, "M3 nut")],
              ["Push the stick (2) through the root's square socket (1) until its back end sticks out about 45 mm behind the root.",
               "Set the root's tongue down into the base's fork.",
-              "Drive the M3 × 20 (3) in from the left side through the counterbored ear and the root until it threads into the right ear.",
-              "Tighten it just enough to hold the boom's angle; you set the angle on your head in step 6.",
+              "Drive the M3 × 30 (3) in from the left side through the counterbored ear, the root and the right ear, until its end comes out of the right ear.",
+              "Screw the nut (5) onto the end. Tighten it just enough to hold the boom's angle; you set the angle on your head in step 6.",
               "Drive the lock screw (4) down into the root's boss until it presses on the stick."])
 
         # ---- step 3: yoke
         yoke, lock_y = P["boom_yoke"], P["m3x10_lock_yoke"]
         fy = bvec((0, 55, 0), C)
-        items = head_done + [(root, BLUE, (0, 0, 0)), (stick, WHITE, (0, 0, 0)), (pitch, STEEL, (0, 0, 0)), (lock_r, STEEL, (0, 0, 0)),
+        items = head_done + [(root, BLUE, (0, 0, 0)), (stick, WHITE, (0, 0, 0)), (pitch, STEEL, (0, 0, 0)), (nut_p, STEEL, (0, 0, 0)), (lock_r, STEEL, (0, 0, 0)),
                              (yoke, BLUE, fy), (lock_y, STEEL, fy + bvec((0, 0, 28), C))]
         arrows = [(centre(yoke) + bvec((0, -40, 8), C), centre(yoke, fy) + bvec((0, 10, 8), C)),
                   (centre(lock_y, fy), centre(lock_y, fy + bvec((0, 0, 36), C)))]
@@ -304,27 +309,30 @@ def build(variant, badge, Q, out):
         # ---- step 4: cradle, badge, pins (badge frame, cradle upright)
         yk_up = np.array([0, 0, 28.0])
         ctx = [(Q["yoke"], BLUE, yk_up), (Q["stick"], WHITE, yk_up), (Q["lock_yoke"], STEEL, yk_up)]
-        items = ctx + [(Q["cradle"], GREEN, (0, 0, 0)), (Q["hinge_screw"], STEEL, yk_up + (-60, 0, 0)),
+        ctx_done = ctx + [(Q["hinge_screw"], STEEL, yk_up), (Q["hinge_nut"], STEEL, yk_up)]
+        items = ctx + [(Q["cradle"], GREEN, (0, 0, 0)), (Q["hinge_screw"], STEEL, yk_up + (-60, 0, 0)), (Q["hinge_nut"], STEEL, yk_up + (45, 0, 0)),
                        (Q["badge"], GREY, (0, 0, -75)), (Q["pin_1"], WHITE, (30, 0, 0)), (Q["pin_2"], WHITE, (-30, 0, 0))]
         hz = np.array([0, c2.yk, c2.zk])
         arrows = [(hz + yk_up + (-80, 0, 0), hz + (22, 0, 0)), (centre(Q["badge"], (0, 0, -40)), centre(Q["badge"], (0, 0, -8))),
                   (centre(Q["pin_1"], (40, 0, 0)), centre(Q["pin_1"])), (centre(Q["pin_2"], (-40, 0, 0)), centre(Q["pin_2"]))]
         labels = [(1, top(Q["cradle"], (0, 0, 0), -18, 62)), (2, hz + yk_up + (-96, 0, 0)), (3, top(Q["badge"], (0, 0, -75), -55, 58)),
-                  (4, centre(Q["pin_1"], (44, 0, 10)))]
+                  (4, centre(Q["pin_1"], (44, 0, 10))), (5, centre(Q["hinge_nut"], yk_up + (45, 0, 0)) + (10, 0, 8))]
+        arrows.append((centre(Q["hinge_nut"], yk_up + (60, 0, 0)), hz + yk_up + (b.col + 3, 0, 0)))
 
         def d4(ax):
             draw_scene(ax, items, 16, -62, zoom=1.25, labels=labels, arrows=arrows)
         page(pdf, "4  Cradle on the yoke, badge in the cradle", sub, d4,
-             [(1, "cradle"), (2, "M3 × 30 (tilt hinge)"), (3, "Tufty badge (screen facing you)"), (4, "2 × 15 mm of 1.75 mm filament")],
+             [(1, "cradle"), (2, "M3 × 35 or × 40 (tilt hinge)"), (3, "Tufty badge (screen facing you)"), (4, "2 × 15 mm of 1.75 mm filament"), (5, "M3 nut")],
              ["Put the cradle's knuckle (1) between the yoke's two hinge prongs.",
-              "Drive the M3 × 30 (2) in from the left through the counterbored prong and the knuckle until it threads into the right prong. Snug: it holds the tilt by friction.",
+              "Drive the M3 × 35 (2) in from the left through the counterbored prong, the knuckle and the right prong, until its end comes out of the right prong.",
+              "Screw the nut (5) onto the end. Snug: it holds the tilt by friction.",
               "Slide the badge (3) up into the cradle from below, screen facing forward, until its top sits against the cradle's top blocks. A USB-C cable fits through the window in the cradle's left rail.",
               "Push one filament pin (4) into the hole in each side of the cradle's lower edge to lock the badge in.",
               "Picture: drawn upright; on the cap the cradle hangs from the yoke at the tilt you set."])
 
         # ---- step 5: stick bay
         base5 = [(Q["cradle"], GREEN, (0, 0, 0)), (Q["badge"], GREY, (0, 0, 0)), (Q["pin_1"], WHITE, (0, 0, 0)), (Q["pin_2"], WHITE, (0, 0, 0))] + \
-            [(w, c, (0, 0, 0)) for w, c, _ in ctx]
+            [(w, c, (0, 0, 0)) for w, c, _ in ctx_done]
         o_bay, o_brd, o_cov, o_scr = (0, -28, 0), (0, -46, 0), (0, -62, 0), (0, -92, 0)
         items = base5 + [(Q["bay"], ORANGE, o_bay), (Q["board"], NAVY, o_brd), (Q["cover"], DARK, o_cov),
                          (Q["bay_screw_1"], STEEL, o_scr), (Q["bay_screw_2"], STEEL, o_scr)]
@@ -356,13 +364,13 @@ def build(variant, badge, Q, out):
 
         def d6(ax):
             draw_scene(ax, items6, 8, -158, zoom=1.6, labels=[(1, piv + (-30, 0, 12)), (2, centre(yoke) + (-30, 0, 18)),
-                                                             (3, hz * 0 + centre(P["m3x30_hinge_screw"]) + (-30, 0, -8))])
+                                                             (3, hz * 0 + centre(P["m3x35_hinge_screw"]) + (-30, 0, -8))])
         page(pdf, "6  Put it on and adjust", sub, d6,
-             [(1, "pitch: M3 × 20"), (2, "distance: yoke lock"), (3, "tilt: M3 × 30")],
+             [(1, "pitch: M3 × 30 + nut"), (2, "distance: yoke lock"), (3, "tilt: M3 × 35 + nut")],
              ["Put the cap on. The red line is your line of sight in the picture: about %.0f° below straight ahead." % b.gaze_down,
               "Distance: loosen the yoke lock (2), slide the yoke back until the screen is sharp and comfortable, tighten.",
-              "Pitch: loosen the pitch screw (1), lower the boom until the screen sits just below your straight-ahead view, tighten.",
-              "Tilt: turn the cradle on its hinge (3) until the screen faces your eyes square on.",
+              "Pitch: loosen the pitch screw's nut (1), lower the boom until the screen sits just below your straight-ahead view, tighten.",
+              "Tilt: loosen the hinge nut (3) a little, turn the cradle until the screen faces your eyes square on, snug the nut.",
               "Trim any stick that sticks out past the yoke if it bothers you.",
               "Heavy on the front? An optional counterweight box (counterweight_box + lid, about 100 g of nuts) zip-ties to the back strap."],
              note="Set-up drawn: pitch %.1f°, screen %.0f mm from the eye, %.0f° below straight ahead (one 220 stick, yoke at the front end)."

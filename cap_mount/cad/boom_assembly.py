@@ -41,6 +41,11 @@ def bolt_x(y, z, x_head, length, head_left=True):
     return cyl_x(x_head - 3.0, y, z, 2.75, 3.0).union(cyl_x(x_head, y, z, 1.5, length))
 
 
+def nut_x(x0, y, z):
+    """M3 hex nut (5.5 mm across flats, 2.4 thick) on an X-axis bolt, from x0 towards +X"""
+    return cq.Workplane("YZ", origin=(x0, 0, 0)).center(y, z).polygon(6, 5.5 / 0.866).extrude(2.4)
+
+
 def screw_hw(P):
     """4 x M3 x 14 socket screws + washers from the top, threading into the backing bosses' self-tap cavities"""
     for i, (xs, ys) in enumerate(b.screw_xy()):
@@ -71,9 +76,12 @@ def parts(badge, real_badge, C, screws=False):
     bd = badge if real_badge else badge_envelope(badge)
     P["tufty_badge" if real_badge else "badge_envelope"] = (b.cradle_place(bd, uy, p, t), GREY)
     # hardware
-    # pitch and tilt screws: head in the left counterbore, threading into the right ear / prong (self-tap)
-    P["m3x20_pitch_screw"] = (bolt_x(b.yp, b.zp, -b.ear_out + b.cb_h, 20.0), STEEL)
-    P["m3x30_hinge_screw"] = (b.yoke_place(bolt_x(0, 0, -b.col + b.cb_h, 30.0), uy, p), STEEL)
+    # pitch and tilt screws: head in the left counterbore, through the self-tap hole in the right ear / prong,
+    # with an M3 nut on the end (changed after the first assembly from M3 x 20 / x 30 with no nut)
+    P["m3x30_pitch_screw"] = (bolt_x(b.yp, b.zp, -b.ear_out + b.cb_h, 30.0), STEEL)
+    P["m3_nut_pitch"] = (nut_x(b.ear_out, b.yp, b.zp), STEEL)
+    P["m3x35_hinge_screw"] = (b.yoke_place(bolt_x(0, 0, -b.col + b.cb_h, 35.0), uy, p), STEEL)
+    P["m3_nut_hinge"] = (b.yoke_place(nut_x(b.col, 0, 0), uy, p), STEEL)
     w1r = b.sock_floor + 2 * b.wall + b.sock + 5.0
     P["m3x10_lock_root"] = (b.boom_tf(screw_local(0, w1r), p), STEEL)
     w1y = b.blk_bot + 2 * b.wall + b.sock + 5.0
@@ -138,8 +146,8 @@ def draw(P, C, path):
     ax.text(mid[1], mid[2] - 22, "%.0f mm eye to screen\n%.0f deg below straight ahead" % (C["D"], C["down"]),
             ha="center", fontsize=14, color=(0.7, 0.05, 0.05))
     ax.text(-25, -20, "brim base, zip-tied or screwed", fontsize=12, ha="center")
-    ax.text(b.yp + 25, b.zp - 22, "pitch screw (M3 x 20)", fontsize=12)
-    ax.text(s[1] + 30, s[2] + 70, "yoke slides on the stick\n(lock screw) and holds\nthe cradle hinge (M3 x 30)", fontsize=12)
+    ax.text(b.yp + 25, b.zp - 22, "pitch screw (M3 x 30 + nut)", fontsize=12)
+    ax.text(s[1] + 30, s[2] + 70, "yoke slides on the stick\n(lock screw) and holds\nthe cradle hinge (M3 x 35 + nut)", fontsize=12)
     ax.text(-262, -110, "counterweight\non back strap", fontsize=12, ha="center")
     ax.set_aspect("equal"); ax.set_xlim(-340, 400); ax.set_ylim(-150, 110); ax.axis("off")
     ax.set_title("Side view, default set-up (35 cm)", fontsize=16)
@@ -147,11 +155,11 @@ def draw(P, C, path):
     # ---- exploded boom (3D)
     ax = fig.add_axes((0.0, 0.0, 0.55, 0.52), projection="3d")
     light = np.array([0.35, -0.55, 0.75]); light /= np.linalg.norm(light)
-    items = {"boom_base": (0, 0, 0), "boom_backing": (0, 0, -35), "boom_root": (0, 0, 45), "m3x20_pitch_screw": (-30, 0, 45),
+    items = {"boom_base": (0, 0, 0), "boom_backing": (0, 0, -35), "boom_root": (0, 0, 45), "m3x30_pitch_screw": (-30, 0, 45), "m3_nut_pitch": (30, 0, 45),
              "m3x10_lock_root": (0, 0, 75), "boom_stick_220": (0, 0, 90),
              "boom_coupler": (0, 0, 130), "m3x10_lock_coupler_1": (0, 0, 155), "m3x10_lock_coupler_2": (0, 0, 155),
              "boom_stick_150": (0, 0, 90), "boom_yoke": (0, 0, 45), "m3x10_lock_yoke": (0, 0, 75),
-             "m3x30_hinge_screw": (-40, 0, 45), "cradle": (0, 0, 0),
+             "m3x35_hinge_screw": (-40, 0, 45), "m3_nut_hinge": (40, 0, 45), "cradle": (0, 0, 0),
              "badge_envelope": (0, 0, -70), "tufty_badge": (0, 0, -70)}
     labels = [(1, "boom_base", "Brim base"), (2, "boom_backing", "Backing plate"), (3, "boom_root", "Root"),
               (4, "boom_stick_220", "Stick 220"), (5, "boom_coupler", "Coupler"), (6, "boom_stick_150", "Stick 150"),
@@ -184,10 +192,10 @@ def draw(P, C, path):
     ax = fig.add_axes((0.56, 0.04, 0.43, 0.44)); ax.axis("off")
     key = "\n".join("%d  %s" % (n, t) for n, _, t in labels)
     adj = ("Adjust:\n"
-           "  pitch: loosen the M3 x 20 pitch screw, set, tighten\n"
+           "  pitch: loosen the M3 x 30 pitch screw's nut, set, tighten\n"
            "  distance: slide the yoke (or the stick in the root), tighten the lock screws\n"
-           "  tilt: M3 x 30 hinge screw\n"
-           "  Every screw threads into a Chordasaurus self-tap hole: no nuts\n\n"
+           "  tilt: M3 x 35 hinge screw and nut\n"
+           "  Every screw threads into a Chordasaurus self-tap hole;\n  the pitch and tilt screws also take an M3 nut\n\n"
            "Reach (12 deg below straight ahead):\n"
            "  220 + 150 stick: about 27 to 37 cm\n"
            "  220 + 220 stick: about 32 to 44 cm\n\n"

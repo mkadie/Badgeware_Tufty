@@ -1,5 +1,30 @@
 # RESTART — read this first
 
+## STATE 2026-12-09 — Printables write-up and upload folder
+
+- Write-up: `cap_mount/docs/printables_listing.md` (title, summary, description, photo
+  order, tags); `cap_mount/tools/listing_html.py` turns the description into
+  `printables_description.html` for pasting. Upload folder (outside git):
+  `~/dev/claude/print_sets/printables_upload/` (17 STL, 20 STEP, 2 PDFs, 10 images).
+- Owner's photos in `docs/photos/` (metadata stripped: one had GPS). README has a public
+  front page.
+- Self-tap hole credited to Thomas Sanladerer (Made with Layers) in selftap.py, the mount
+  README, HANDOFF and the listing.
+- Badgeware_Tufty and bunnyfeedingfrenzy made **PUBLIC** on the owner's word (2026-12-09),
+  under PolyForm Noncommercial 1.0.0 (LICENSE.md + NOTICE.md; Pimoroni's stock apps in
+  badge_apps/apps stay MIT). The game's licence is on `badgeware-port` only, not its main.
+  The standards repo stays private (only its name shows in .gitmodules).
+- Open: PR #6 to merge (front page, photos, licence reach main only then); the badge link
+  lives on SipNPuff's `i2c-target-badge` branch, not its main; YouTube link to add.
+
+## STATE 2026-12-09 — cap mount: pitch and tilt screws longer, with nuts (owner's assembly notes)
+
+- After assembling the mount, the owner asked for: pitch M3 × 20 → **M3 × 30 + M3 nut**, tilt
+  M3 × 30 → **M3 × 35 (or × 40) + M3 nut**. Both screws now pass right through the self-tap hole
+  in the right ear / prong, and the nut goes on the end. Model (`boom_assembly.py` `nut_x`), both
+  assembly PDFs (steps 2 and 4, and step 6's labels), README, Printables listing, HANDOFF and
+  `print_sets/cap_mount_8c54545/PRINT_SHEET.md` updated. No printed part changed.
+
 ## STATE 2026-12-09 — player guides with screenshots; BFF advanced bunnies on by default
 
 - `docs/bunny_feeding_frenzy.md`, `docs/pad_and_stick.md`, `docs/sipnpuff_cap.md`, linked

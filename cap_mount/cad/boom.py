@@ -18,14 +18,15 @@ Parts (all print without supports, flat face on the bed, STLs in print orientati
   boom_stick_220   10 x 10 mm square, 220 mm, through the root
   boom_stick_150   front extension (or a second 220 for longer reach), joined by boom_coupler
                    (or use one 10 mm square aluminium tube cut to length: about 12x stiffer)
-  boom_yoke        slides along the stick, carries the cradle v2 hinge (M3 x 30, screen tilt)
+  boom_yoke        slides along the stick, carries the cradle v2 hinge (M3 x 35 + nut, screen tilt)
   counterweight    box for nuts / fishing weights, zip-tied to the cap's back strap; press-fit lid
 
 Adjustments, all with screws:
-  pitch     M3 x 20 through the fork, threading into the right ear: loosen, set, tighten (friction)
+  pitch     M3 x 30 through the fork and the right ear's self-tap hole, M3 nut on the end: loosen, set, tighten
   distance  yoke slides along the stick; M3 x 10 lock screw on top. Stick also slides in the root.
-  tilt      cradle hinge, M3 x 30 threading into the right prong
-Every screw hole is the Chordasaurus M3 self-tap cavity (selftap.py): no nuts, no inserts.
+  tilt      cradle hinge, M3 x 35 (or x 40) through the right prong, M3 nut on the end
+Every screw hole is the Chordasaurus M3 self-tap cavity (selftap.py), no inserts. After the first
+assembly the pitch and tilt screws went up to M3 x 30 / x 35 with an M3 nut on the end.
 
 Run: python3 boom.py   (CadQuery 2.x).  Needs badge_case_solid_w_holes.step for the fit checks.
 """

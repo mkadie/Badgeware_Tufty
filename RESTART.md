@@ -10,9 +10,12 @@
   front page.
 - Self-tap hole credited to Thomas Sanladerer (Made with Layers) in selftap.py, the mount
   README, HANDOFF and the listing.
-- **Open:** Badgeware_Tufty and bunnyfeedingfrenzy are PRIVATE, but the write-up links
-  them; neither has a LICENSE file. The badge link lives on SipNPuff's
-  `i2c-target-badge` branch, not its main. YouTube link to add when the video is up.
+- Badgeware_Tufty and bunnyfeedingfrenzy made **PUBLIC** on the owner's word (2026-12-09),
+  under PolyForm Noncommercial 1.0.0 (LICENSE.md + NOTICE.md; Pimoroni's stock apps in
+  badge_apps/apps stay MIT). The game's licence is on `badgeware-port` only, not its main.
+  The standards repo stays private (only its name shows in .gitmodules).
+- Open: PR #6 to merge (front page, photos, licence reach main only then); the badge link
+  lives on SipNPuff's `i2c-target-badge` branch, not its main; YouTube link to add.
 
 ## STATE 2026-12-09 — cap mount: pitch and tilt screws longer, with nuts (owner's assembly notes)
 

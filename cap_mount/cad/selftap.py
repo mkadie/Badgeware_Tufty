@@ -5,6 +5,9 @@ ribs at 2.6 mm for the screw to cut, and a 1.5 mm lead-in where the screw enters
 thread on first insertion: no nuts, no heat-set inserts, no pilot drilling. The case uses 7.3 mm deep
 cavities with 7.0 mm of thread.
 
+Credit: the self-tapping hole follows Thomas Sanladerer's work (Made with Layers,
+https://www.youtube.com/@MadeWithLayers).
+
 self_tap(...)    cavity along Z
 self_tap_x(...)  cavity along X
 For a hole that lies horizontal in print, pass `up` (the print-up direction): a lobe, not a rib, then faces

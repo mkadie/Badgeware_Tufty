@@ -1,12 +1,29 @@
-# Badgeware_Tufty
+# Badgeware_Tufty: a hands-free Tufty 2350 for the Sip-N-Puff
 
-Everything for the **Pimoroni Badgeware Tufty 2350** contest build in one tree: the
-*Bunny Feeding Frenzy* port to the badge, and the **Sip-N-Puff** cap device that plays it
-hands-free over I2C.
+![Wearing the cap HUD: the Tufty 2350 hangs in front of the eyes, a Qw/ST Pad in hand](docs/photos/front_view_wearing.jpg)
 
-Contest: Printables "Pimoroni Badgeware Cyberdecks" —
-<https://www.printables.com/contest/536-pimoroni-badgeware-cyberdecks>. **Entries close
-2026-12-09 23:59 UTC** (15:59 Pacific). Software "done" target: Sunday 2026-12-06.
+A **Pimoroni Tufty 2350** worn on a baseball cap, at reading distance in front of your
+eyes, and played without hands:
+
+* with my open-source **[Sip-N-Puff](https://github.com/mkadie/SipNPuff)**: head
+  movement steers, sip and puff press. The badge becomes the Sip-N-Puff's screen and game
+  console over its Qw/ST (I2C) port;
+* or with a **Multi-Sensor Stick** for head tilt and a strap-on **Qw/ST Pad** for buttons;
+* or with the badge's own buttons, as always.
+
+It comes with *Bunny Feeding Frenzy*, an input-device trainer, and makes the badge's own
+apps work with the cap and the pad. The 3D printed **cap boom** holds the badge about
+35 cm from your eyes and prints without supports.
+
+By **TSSFAA** (T-Rex Successful, Slightly Famous, Autistic Adult): <https://tssfaa.com>.
+Entered in the Printables contest
+[Pimoroni Badgeware Cyberdecks](https://www.printables.com/contest/536-pimoroni-badgeware-cyberdecks).
+Video: coming soon.
+
+| | | |
+|---|---|---|
+| ![What the wearer sees: Bunny Feeding Frenzy's game-over screen on the badge](docs/photos/wearer_view_game_over.jpg) | ![Side view: the boom from the brim to the badge](docs/photos/side_view_wearing.jpg) | ![The mount on the cap, held out, the pad hanging below](docs/photos/cap_mount_held_out.jpg) |
+| what the wearer sees | the boom from the side | the whole mount |
 
 ## Guides
 
@@ -15,10 +32,17 @@ Contest: Printables "Pimoroni Badgeware Cyberdecks" —
 | [**How to play Bunny Feeding Frenzy**](docs/bunny_feeding_frenzy.md): rules, advanced bunnies and clouds, controls for every input, settings | ![Bunny Feeding Frenzy on the badge](docs/screenshots/bff_play.png) |
 | [**Button pad + head tilt**](docs/pad_and_stick.md): Qw/ST Pad and Multi-Sensor Stick, no sip-and-puff needed | ![Cap Setup with the pad and stick](docs/screenshots/cap_setup_pad.png) |
 | [**Sip-N-Puff cap**](docs/sipnpuff_cap.md): breath and head pointing over I2C, wiring, cap settings | ![Cap Setup with the cap](docs/screenshots/cap_setup_cap.png) |
+| [**Print and build the cap mount**](cap_mount/docs/README.md): parts, print settings, hardware; step-by-step PDFs for the [zip-tie](cap_mount/docs/assembly_guide_zip_ties.pdf) and [screw-on](cap_mount/docs/assembly_guide_screws.pdf) versions | ![The boom, side view and exploded](cap_mount/docs/boom_assembly.png) |
 
-The printed cap mount has its own guide: [`cap_mount/docs/README.md`](cap_mount/docs/README.md),
-with assembly PDFs for the [zip-tie](cap_mount/docs/assembly_guide_zip_ties.pdf) and
-[screw-on](cap_mount/docs/assembly_guide_screws.pdf) versions.
+The Printables write-up is in [`cap_mount/docs/printables_listing.md`](cap_mount/docs/printables_listing.md).
+
+The developer notes start below.
+
+## Contest
+
+Printables "Pimoroni Badgeware Cyberdecks":
+<https://www.printables.com/contest/536-pimoroni-badgeware-cyberdecks>. **Entries close
+2026-12-09 23:59 UTC** (15:59 Pacific).
 
 ## Layout
 

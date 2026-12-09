@@ -1,5 +1,19 @@
 # RESTART — read this first
 
+## STATE 2026-12-09 — Printables write-up and upload folder
+
+- Write-up: `cap_mount/docs/printables_listing.md` (title, summary, description, photo
+  order, tags); `cap_mount/tools/listing_html.py` turns the description into
+  `printables_description.html` for pasting. Upload folder (outside git):
+  `~/dev/claude/print_sets/printables_upload/` (17 STL, 20 STEP, 2 PDFs, 10 images).
+- Owner's photos in `docs/photos/` (metadata stripped: one had GPS). README has a public
+  front page.
+- Self-tap hole credited to Thomas Sanladerer (Made with Layers) in selftap.py, the mount
+  README, HANDOFF and the listing.
+- **Open:** Badgeware_Tufty and bunnyfeedingfrenzy are PRIVATE, but the write-up links
+  them; neither has a LICENSE file. The badge link lives on SipNPuff's
+  `i2c-target-badge` branch, not its main. YouTube link to add when the video is up.
+
 ## STATE 2026-12-09 — cap mount: pitch and tilt screws longer, with nuts (owner's assembly notes)
 
 - After assembling the mount, the owner asked for: pitch M3 × 20 → **M3 × 30 + M3 nut**, tilt
@@ -7,9 +21,6 @@
   in the right ear / prong, and the nut goes on the end. Model (`boom_assembly.py` `nut_x`), both
   assembly PDFs (steps 2 and 4, and step 6's labels), README, Printables listing, HANDOFF and
   `print_sets/cap_mount_8c54545/PRINT_SHEET.md` updated. No printed part changed.
-- Open: the owner wrote "Thomas refers to Made with Layers (Thomas Sanladerer),
-  https://www.youtube.com/@MadeWithLayers". No "Thomas" appears anywhere in this repo, so ask
-  where the credit belongs before adding it.
 
 ## STATE 2026-12-09 — player guides with screenshots; BFF advanced bunnies on by default
 

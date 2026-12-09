@@ -1,0 +1,115 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Printables description</title><style>body{font-family:sans-serif;max-width:760px;margin:2em auto;line-height:1.45}</style></head><body>
+<p><strong>Video: coming soon.</strong></p>
+<p>I build open-source assistive technology under <strong>TSSFAA</strong> (T-Rex Successful, Slightly Famous, Autistic Adult): <a href="https://tssfaa.com">https://tssfaa.com</a>. My <strong>Sip-N-Puff</strong> is a low-cost breath switch with head tracking that lets people play games and use a computer without their hands. For this contest I turned the Tufty 2350 into its <strong>front end</strong>: a screen and game console worn on a baseball cap, driven entirely by sip, puff and head movement.</p>
+<p>The badge hangs on an adjustable boom about 35 cm in front of your eyes, a little below straight ahead, where most people can read a phone comfortably. Your hands stay free, and the screen moves with your head.</p>
+<h4>Three ways to play</h4>
+<ul>
+<li><strong>Sip-N-Puff cap:</strong> the Sip-N-Puff's Pico talks to the badge over its Qw/ST (I2C) port; only three wires are needed. Turn or tilt your head to steer, sip or puff to press. The badge's own apps run this way too (15 of the 16 it ships with), plus the game.
+</li>
+<li><strong>Button pad + head tilt:</strong> no breath switch needed. A Pimoroni Multi-Sensor Stick in a printed bay on top of the badge turns head tilt into arrow presses, and a Qw/ST Pad strapped to a wrist, arm rest or leg gives you 10 buttons. This is the set-up in the photos.
+</li>
+<li><strong>The badge's own buttons:</strong> everything still works normally with nothing plugged in.
+</li>
+</ul>
+<p>A <strong>Cap Setup</strong> app on the badge sets the tilt threshold, flips, auto-repeat and the long-puff exit, and shows your head pose live, so a carer can tune it for the person using it.</p>
+<h4>Bunny Feeding Frenzy</h4>
+<p>The game in the photos is <em>Bunny Feeding Frenzy</em>, an input-device trainer from R.O.A.R. (<a href="https://tssfaa.com">https://tssfaa.com</a>), ported to the badge. Bunnies hop out of the bushes; aim with your head and throw carrots by sip, puff or button to feed them before they escape. From level 2 coloured bunnies charge a Rain cloud (feeds every bunny on the field) and a Sleep cloud (freezes them), rainbow bunnies give an extra life, and gold bunnies double your points. For players who can aim but find pressing hard, it can throw for you when you hold the aim still, or every quarter second. High scores are saved on the badge.</p>
+<h4>Software (open source)</h4>
+<ul>
+<li><strong>Everything for the badge</strong>, with the guides, the CAD and these files: <a href="https://github.com/mkadie/Badgeware_Tufty">https://github.com/mkadie/Badgeware_Tufty</a>
+<ul>
+<li>How to play Bunny Feeding Frenzy: <a href="https://github.com/mkadie/Badgeware_Tufty/blob/main/docs/bunny_feeding_frenzy.md">https://github.com/mkadie/Badgeware_Tufty/blob/main/docs/bunny_feeding_frenzy.md</a>
+</li>
+<li>Sip-N-Puff cap set-up and wiring: <a href="https://github.com/mkadie/Badgeware_Tufty/blob/main/docs/sipnpuff_cap.md">https://github.com/mkadie/Badgeware_Tufty/blob/main/docs/sipnpuff_cap.md</a>
+</li>
+<li>Button pad + head tilt set-up: <a href="https://github.com/mkadie/Badgeware_Tufty/blob/main/docs/pad_and_stick.md">https://github.com/mkadie/Badgeware_Tufty/blob/main/docs/pad_and_stick.md</a>
+</li></ul></li>
+<li><strong>The game:</strong> <a href="https://github.com/mkadie/bunnyfeedingfrenzy">https://github.com/mkadie/bunnyfeedingfrenzy</a> (branch <code>badgeware-port</code>)
+</li>
+<li><strong>The Sip-N-Puff firmware:</strong> <a href="https://github.com/mkadie/SipNPuff">https://github.com/mkadie/SipNPuff</a> (branch <code>i2c-target-badge</code> for the badge link). One text file on the device's USB drive switches it between USB mouse, keyboard, Xbox Adaptive Controller and badge modes, no reflashing.
+</li>
+</ul>
+<p>Installing takes two scripts: double-tap RESET on the badge so it shows up as a drive, run <code>badge_apps/tools/deploy_cap_apps.sh</code> and <code>bunnyfeedingfrenzy/tools/deploy.sh</code>, then press RESET. The guides above walk through it.</p>
+<h4>Why a boom</h4>
+<p>My first version held the screen about 10 cm from the eye, too close for most people to focus. People read a phone at about 37 cm (36.8 ± 6.6 cm across 233 people aged 16 to 90, Boccardo 2020), so the boom is designed for 35 cm and adjusts from about 27 to 44 cm. Over about 50, wear your usual reading glasses.</p>
+<h4>What's in it</h4>
+<ul>
+<li><strong>Brim plates:</strong> clamp the brim with 2 zip ties, or with 4 M3 screws.
+</li>
+<li><strong>Root and pitch screw:</strong> an M3 screw and nut set how far the boom points down.
+</li>
+<li><strong>Stick:</strong> 10 × 10 mm, one 220 mm piece, or 220 + 150 with a coupler for the full 35 cm. A 10 mm square aluminium tube works too.
+</li>
+<li><strong>Sliding yoke:</strong> slides along the stick to set the reading distance; one lock screw.
+</li>
+<li><strong>Tilt hinge and cradle:</strong> an M3 screw and nut set the screen angle (0-75°). The badge slides up into the cradle, two pieces of 1.75 mm filament lock it, and its two top corner screws hold it. The screen, buttons and back stay open, and a window in the side rail leaves the USB-C port free.
+</li>
+<li><strong>Stick bay (optional):</strong> a closed bay for the Multi-Sensor Stick that sits on top of the badge, held by the badge's own two screws.
+</li>
+<li><strong>Pad holder (optional):</strong> holds the Qw/ST Pad on a 20 mm strap.
+</li>
+<li><strong>Counterweight box (optional):</strong> zip-ties to the cap's back strap.
+</li>
+</ul>
+<p><strong>Print-friendly by design:</strong> every part prints without supports, flat face on the bed, with 45° chamfers throughout, and every STL is already in print orientation. No inserts: every screw hole is a self-tapping M3 hole, so the screw cuts its own thread. A small test coupon checks the badge fit before you print the cradle.</p>
+<h4>Print settings</h4>
+<ul>
+<li>PLA or PETG, 0.4 mm nozzle, 0.2 mm layers
+</li>
+<li>3 perimeters (4 on the root and yoke), 15-20 % infill (20 % or more on the sticks)
+</li>
+<li>No supports. Turn on elephant-foot compensation if your slicer has it. Use a brim on the coupler, which stands 50 mm tall.
+</li>
+</ul>
+<h4>Parts to print</h4>
+<ul>
+<li><code>coupon_cradle_corner.stl</code>: print first, checks the badge fit
+</li>
+<li><code>boom_base.stl</code> + <code>boom_backing.stl</code>: brim plates, zip-tie version
+</li>
+<li>or <code>boom_base_screw.stl</code> + <code>boom_backing_screw.stl</code>: brim plates, screw-on version
+</li>
+<li><code>boom_root.stl</code>, <code>boom_yoke.stl</code>: 4 perimeters
+</li>
+<li><code>boom_stick_220.stl</code>, plus <code>boom_stick_150.stl</code> and <code>boom_coupler.stl</code> for the full 35 cm reach
+</li>
+<li><code>cradle.stl</code>
+</li>
+<li>Optional: <code>stick_bay.stl</code> + <code>stick_bay_cover.stl</code>, <code>pad_holder.stl</code>, <code>stick_sled.stl</code>, <code>counterweight_box.stl</code> + <code>counterweight_lid.stl</code>
+</li>
+</ul>
+<h4>Hardware</h4>
+<ul>
+<li>Pimoroni Tufty 2350
+</li>
+<li>2 zip ties up to 4.8 mm wide, or for the screw-on base 4 × M3 × 12 screws and 4 washers (M3 × 14 for a brim over 4.5 mm)
+</li>
+<li>1 × M3 × 30 and 1 × M3 × 35 (or × 40) socket-head screws, with 2 M3 nuts (pitch and tilt)
+</li>
+<li>2 × M3 × 10 lock screws (4 with the coupler)
+</li>
+<li>2 × M3 × 12 (badge to cradle), or 2 × M3 × 14 with the stick bay
+</li>
+<li>2 × 15 mm of 1.75 mm filament (badge lock pins)
+</li>
+<li>Optional: Pimoroni Multi-Sensor Stick, Qw/ST Pad, Qw/ST cables, 2 × M2.5 × 6 mm screws and a 20 mm strap for the pad holder, 100-150 g of nuts for the counterweight
+</li>
+<li>For the Sip-N-Puff: <a href="https://github.com/mkadie/SipNPuff">https://github.com/mkadie/SipNPuff</a>
+</li>
+</ul>
+<h4>Assembly</h4>
+<p>Step-by-step PDFs with an exploded picture for every step are included (zip-tie and screw-on versions). In short:</p>
+<p>1. Clamp the brim between the two plates with zip ties (or screws). 2. Push the stick through the root, set the root in the base's fork, and fit the M3 × 30 pitch screw with its nut. 3. Slide the yoke onto the front of the stick and snug its lock screw. 4. Hang the cradle from the yoke on the M3 × 35 and its nut, slide the badge in, push in the two filament pins, and screw the badge's top corners to the cradle (through the stick bay if you use one). 5. Put the cap on. Slide the yoke until the screen is sharp, lower the boom until the screen sits just below straight ahead, tilt the screen to face you, and tighten everything.</p>
+<h4>Make it fit you</h4>
+<p>Everything is parametric CadQuery: set your eye position and preferred distance at the top of <code>cad/boom.py</code> and re-run. STEP files are included for Fusion 360 and other CAD.</p>
+<h4>Credits</h4>
+<ul>
+<li>The self-tapping screw hole follows Thomas Sanladerer's work at Made with Layers: <a href="https://www.youtube.com/@MadeWithLayers">https://www.youtube.com/@MadeWithLayers</a>
+</li>
+<li>The cradle is fitted to Pimoroni's Tufty 2350 case model.
+</li>
+<li>Reading distance: Boccardo 2020, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8093538">https://pmc.ncbi.nlm.nih.gov/articles/PMC8093538</a>
+</li>
+</ul>
+<p>More of my projects and the Sip-N-Puff: <a href="https://tssfaa.com">https://tssfaa.com</a></p>
+</body></html>

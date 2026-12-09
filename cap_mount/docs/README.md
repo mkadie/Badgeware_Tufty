@@ -1,5 +1,7 @@
 # Cap boom HUD mount for the Tufty 2350
 
+![Worn: the boom runs from the brim to the badge, the screen hangs in front of the eyes](../../docs/photos/side_view_wearing.jpg)
+
 A boom on the cap brim holds the Tufty 2350 about 35 cm in front of your eyes, a little below straight ahead, where most people can read it comfortably. Screws set the boom's pitch, the reading distance and the screen tilt. Every screw threads into the same self-tapping M3 hole as the Chordasaurus case, so there are no inserts; only the pitch and tilt screws also take a nut. Zip ties or 4 M3 screws hold the base on the brim; an optional counterweight box rides on the back strap.
 
 ```
@@ -41,6 +43,8 @@ A 10 mm square aluminium tube cut to length can replace both printed sticks and 
 
 - Zip ties up to 4.8 mm wide: 2 for the base, 2 for the counterweight.
 Every screw hole is the Chordasaurus case's self-tapping M3 cavity (`cad/M3ThreadCutter.step`, used through `cad/selftap.py`): a 3.2 mm bore with three ribs at 2.6 mm that the screw cuts its thread into, and a 1.5 mm lead-in. Use ordinary M3 socket-head (ISO 4762) machine screws; the first insertion cuts the thread. Where the hole lies sideways in print, the two upper ribs get a small fill underneath so they print without supports.
+
+The self-tapping hole comes from Thomas Sanladerer's work: [Made with Layers](https://www.youtube.com/@MadeWithLayers).
 
 - Screw-on base instead: 4 × M3 × 12 screws + 4 washers for a brim 1.5 to 4.5 mm thick, or M3 × 14 for 3.5 to 6.5 mm.
 - 1 × M3 × 30 + 1 M3 nut: pitch (head in the left ear's counterbore, through the right ear, nut on the end).

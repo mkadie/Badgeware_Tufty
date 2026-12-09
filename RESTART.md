@@ -1,5 +1,16 @@
 # RESTART — read this first
 
+## STATE 2026-12-09 — cap mount: pitch and tilt screws longer, with nuts (owner's assembly notes)
+
+- After assembling the mount, the owner asked for: pitch M3 × 20 → **M3 × 30 + M3 nut**, tilt
+  M3 × 30 → **M3 × 35 (or × 40) + M3 nut**. Both screws now pass right through the self-tap hole
+  in the right ear / prong, and the nut goes on the end. Model (`boom_assembly.py` `nut_x`), both
+  assembly PDFs (steps 2 and 4, and step 6's labels), README, Printables listing, HANDOFF and
+  `print_sets/cap_mount_8c54545/PRINT_SHEET.md` updated. No printed part changed.
+- Open: the owner wrote "Thomas refers to Made with Layers (Thomas Sanladerer),
+  https://www.youtube.com/@MadeWithLayers". No "Thomas" appears anywhere in this repo, so ask
+  where the credit belongs before adding it.
+
 ## STATE 2026-12-09 — player guides with screenshots; BFF advanced bunnies on by default
 
 - `docs/bunny_feeding_frenzy.md`, `docs/pad_and_stick.md`, `docs/sipnpuff_cap.md`, linked

@@ -17,11 +17,11 @@ I build open-source assistive tech under TSSFAA (T-Rex Successful, Slightly Famo
 **What's in it**
 
 - **Brim base:** two plates clamp the brim with 2 zip ties, or with 4 M3 screws into self-tapping bosses.
-- **Pitch screw:** an M3 friction screw sets how far the boom points down.
-- **No nuts or inserts:** every screw threads into the same self-tapping M3 hole I use in the Chordasaurus case. The screw cuts its own thread.
+- **Pitch screw:** an M3 screw and nut set how far the boom points down.
+- **No inserts:** every screw threads into the same self-tapping M3 hole I use in the Chordasaurus case. The screw cuts its own thread. Only the pitch and tilt screws also take a nut.
 - **Stick:** 10 × 10 mm, printed in two pieces with a coupler, or use 10 mm square aluminium tube.
 - **Sliding yoke:** slides along the stick to set the reading distance; one lock screw.
-- **Tilt hinge:** an M3 friction screw sets the screen angle (0-75°).
+- **Tilt hinge:** an M3 screw and nut set the screen angle (0-75°).
 - **Badge cradle:** fitted to the Tufty case model. The badge slides up in from the bottom, two 1.75 mm filament pins lock it, and two M3 screws hold its top corners. Screen, front buttons and back stay open, and a window in the side rail lets you plug in USB-C without taking the badge out.
 - **Counterweight box (optional):** zip-ties to the back strap; fill with nuts or fishing weights.
 - **Sensor sled and sensor bay (optional):** hold the Multi-Sensor Stick for tilt aiming.
@@ -60,19 +60,19 @@ Bunny Feeding Frenzy runs on the badge; UP+DOWN recentres the aim.
 
 - Pimoroni Tufty 2350 badge
 - 4 zip ties (up to 4.8 mm wide), or for the screw-on base 4 × M3 × 12 screws and 4 washers (M3 × 14 for a brim thicker than 4.5 mm)
-- 1 × M3 × 20 and 1 × M3 × 30 socket-head screws (pitch and tilt)
+- 1 × M3 × 30 and 1 × M3 × 35 (or × 40) socket-head screws, with 2 M3 nuts (pitch and tilt)
 - 4 × M3 × 10 socket-head screws (lock screws)
 - 2 × M3 × 12 socket-head screws (badge to cradle), or 2 × M3 × 14 with the stick bay on the badge
-- No nuts or inserts: every hole is a self-tapping M3 hole
+- No inserts: every hole is a self-tapping M3 hole
 - 2 × 15 mm of 1.75 mm filament (lock pins)
 - Optional: 100-150 g of steel nuts or fishing weights; Pimoroni Multi-Sensor Stick, Qw/ST Pad, 2 × M2.5 × 6 mm screws, 20 mm hook-and-loop strap, Qw/ST cables
 
 ## Assembly
 
 1. Put the base on top of the brim, front edges together, and the backing plate under it. Push an awl through the brim at the 4 slots and zip-tie the plates together, one tie per side. Screw-on version: drill the brim through the top plate's 4 holes (3.5 mm) and drive the screws into the backing plate's bosses.
-2. Push the long stick through the root and screw the root into the base's fork (M3 × 20 from the left; it threads into the right ear).
+2. Push the long stick through the root and screw the root into the base's fork (M3 × 30 from the left through both ears, M3 nut on the end).
 3. Join the short stick with the coupler and slide the yoke on.
-4. Screw the cradle to the yoke (M3 × 30 from the left; it threads into the right prong), slide the badge in, push in the filament pins, and screw the badge's two top corner holes to the cradle (M3 × 12). With the stick bay: lay the closed bay on the badge's top strip and use M3 × 14 through its ears and the badge.
+4. Screw the cradle to the yoke (M3 × 35 from the left through both prongs, M3 nut on the end), slide the badge in, push in the filament pins, and screw the badge's two top corner holes to the cradle (M3 × 12). With the stick bay: lay the closed bay on the badge's top strip and use M3 × 14 through its ears and the badge.
 5. Put the cap on. Slide the yoke until the screen is sharp, lower the boom until the screen sits just below straight ahead, tilt the screen to face you, and tighten everything.
 6. Optional: zip-tie the counterweight box to the back strap; tape the sensor sled on, strap the pad holder on, and connect badge → Multi-Sensor Stick → Qw/ST Pad.
 

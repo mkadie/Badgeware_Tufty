@@ -1,6 +1,6 @@
 # Cap boom HUD mount for the Tufty 2350
 
-A boom on the cap brim holds the Tufty 2350 about 35 cm in front of your eyes, a little below straight ahead, where most people can read it comfortably. Screws set the boom's pitch, the reading distance and the screen tilt. Every screw threads into the same self-tapping M3 hole as the Chordasaurus case, so there are no nuts or inserts. Zip ties or 4 M3 screws hold the base on the brim; an optional counterweight box rides on the back strap.
+A boom on the cap brim holds the Tufty 2350 about 35 cm in front of your eyes, a little below straight ahead, where most people can read it comfortably. Screws set the boom's pitch, the reading distance and the screen tilt. Every screw threads into the same self-tapping M3 hole as the Chordasaurus case, so there are no inserts; only the pitch and tilt screws also take a nut. Zip ties or 4 M3 screws hold the base on the brim; an optional counterweight box rides on the back strap.
 
 ```
 brim base (zip-tied or screwed) --M3 pitch screw-- root ==10 mm square stick== yoke --M3 hinge-- cradle (holds the badge)
@@ -43,11 +43,12 @@ A 10 mm square aluminium tube cut to length can replace both printed sticks and 
 Every screw hole is the Chordasaurus case's self-tapping M3 cavity (`cad/M3ThreadCutter.step`, used through `cad/selftap.py`): a 3.2 mm bore with three ribs at 2.6 mm that the screw cuts its thread into, and a 1.5 mm lead-in. Use ordinary M3 socket-head (ISO 4762) machine screws; the first insertion cuts the thread. Where the hole lies sideways in print, the two upper ribs get a small fill underneath so they print without supports.
 
 - Screw-on base instead: 4 × M3 × 12 screws + 4 washers for a brim 1.5 to 4.5 mm thick, or M3 × 14 for 3.5 to 6.5 mm.
-- 1 × M3 × 20: pitch (head in the left ear's counterbore, threads into the right ear).
-- 1 × M3 × 30: screen tilt (head in the left prong's counterbore, threads into the right prong).
+- 1 × M3 × 30 + 1 M3 nut: pitch (head in the left ear's counterbore, through the right ear, nut on the end).
+- 1 × M3 × 35 (or × 40) + 1 M3 nut: screen tilt (head in the left prong's counterbore, through the right prong, nut on the end).
+- Changed after the first assembly: that build used an M3 × 20 and an M3 × 30 threaded into the right ear and prong, with no nut.
 - 4 × M3 × 10: lock screws (root 1, coupler 2, yoke 1).
 - 2 × M3 × 12: badge to cradle, through the badge's top corner holes into the cradle's top blocks (self-tap holes that go right through). With the stick bay on the badge, 2 × M3 × 14 instead: they go through the bay's ears as well.
-- No nuts, nylocks or inserts.
+- No inserts. The only nuts are the two on the pitch and tilt screws.
 - 2 × 15 mm pieces of 1.75 mm filament: badge lock pins.
 - Counterweight: steel nuts or fishing weights (about 100 g of steel or 150 g of lead fills the box).
 
@@ -55,10 +56,10 @@ Every screw hole is the Chordasaurus case's self-tapping M3 cavity (`cad/M3Threa
 
 1. Put the base on the brim's top with its front edge on the brim's front edge, and the backing plate underneath. Push an awl through the brim at the 4 slots. Run one zip tie down the front slot and up the back slot on each side, and pull them tight.
    Screw-on option: hold the top plate on the brim with its front edge on the brim's front edge and drill the brim at its 4 holes with a 3.5 mm bit. Put the backing plate underneath and drive the 4 screws, with washers, from the top into its bosses; the first turn in cuts the thread. Don't overtighten: the brim should be clamped, not crushed.
-2. Push the 220 stick through the root. Put the root in the fork and drive the M3 × 20 in from the left until it threads into the right ear, tight enough to hold the angle.
+2. Push the 220 stick through the root. Put the root in the fork and drive the M3 × 30 in from the left through both ears, and screw an M3 nut onto the end, tight enough to hold the angle.
 3. Join the 150 stick with the coupler and its 2 lock screws. Slide the yoke on from the front.
-4. Put the cradle knuckle between the yoke's hinge prongs and drive the M3 × 30 in from the left until it threads into the right prong, snug enough to hold the tilt. Then slide the badge in, push in the filament pins, and screw the badge's two top corner holes to the cradle with the 2 × M3 × 12. With the stick bay: put the Multi-Sensor Stick in the bay, press the cover on, lay the bay on the badge's top strip with its ears over the corner holes, and drive the 2 × M3 × 14 through ear and badge into the cradle.
-5. Put the cap on. Slide the yoke until the screen is sharp and comfortable, then tighten its lock screw. Loosen the pitch screw and lower the boom until the screen sits just below your straight-ahead view, then tighten it. Tilt the screen to face your eyes. Trim any stick that sticks out past the yoke.
+4. Put the cradle knuckle between the yoke's hinge prongs and drive the M3 × 35 in from the left through both prongs, and screw an M3 nut onto the end, snug enough to hold the tilt. Then slide the badge in, push in the filament pins, and screw the badge's two top corner holes to the cradle with the 2 × M3 × 12. With the stick bay: put the Multi-Sensor Stick in the bay, press the cover on, lay the bay on the badge's top strip with its ears over the corner holes, and drive the 2 × M3 × 14 through ear and badge into the cradle.
+5. Put the cap on. Slide the yoke until the screen is sharp and comfortable, then tighten its lock screw. Loosen the pitch screw's nut and lower the boom until the screen sits just below your straight-ahead view, then tighten it. Tilt the screen to face your eyes. Trim any stick that sticks out past the yoke.
 6. Optional: fill the counterweight box, press on the lid and zip-tie it to the back strap.
 
 The hinge tilts 0-75° relative to the boom. At the default set-up the boom points about 14° down and the screen is tilted about 2° on the hinge.

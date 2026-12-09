@@ -26,6 +26,7 @@
   back (− on the title leaves the game), hints say +; AIM FLIP now has a TILT pair and a
   HEAD pair (the old shared flip, likely set for the cap, stays with HEAD). If tilt is
   still reversed: Settings -> FLIP L/R (shows the tilt pair in TILT mode).
+  **Deployed and owner-confirmed "all works" 2026-12-08** (menus, tilt, − back).
 - **Still unchecked:** ABXY positions, the stick in the bay itself, LED 1, the 3 s HOME
   chord in a stock app. Deploy: double-tap RESET, `badge_apps/tools/deploy_cap_apps.sh --mount
   /media/arduino/TUFTY` and `bunnyfeedingfrenzy/tools/deploy.sh --mount ...`, eject, RESET.

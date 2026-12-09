@@ -82,6 +82,7 @@ python3 boom_assembly.py        # step/boom_assembly.step + docs/boom_assembly.p
 python3 boom_assembly.py --screws   # screw-on assembly + docs/boom_screw_attachment.png
 python3 accessories.py; python3 stick_bay.py; python3 assembly.py   # accessories, close mount
 python3 stick_bay_figure.py      # docs/stick_bay_exploded.png (bay, and bay on the badge)
+python3 assembly_guide.py        # docs/assembly_guide_{zip_ties,screws}.pdf: step-by-step exploded views, single 220 stick (about 4 min)
 ```
 
 Don't run `cap_hud_mount.py` by itself: it re-exports cradle v1 over `stl/cradle.stl`. To rebuild

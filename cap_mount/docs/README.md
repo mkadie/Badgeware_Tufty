@@ -101,4 +101,5 @@ The mount changes nothing in the software. Use your existing recentre (UP+DOWN t
 - `step/boom_assembly.step`: every boom part and the hardware at the default set-up, plus the counterweight on the back strap, a brim reference, an eye-point sphere and the line of sight. The badge is a plain envelope. `cad/boom_assembly.py` rebuilds it; `cad/fit_boom.py` re-runs the clearance and reach checks.
 - `step/boom_assembly_screws.step`, `docs/boom_screw_attachment.png`: the same with the screw-on base, its screws and washers. `python3 boom_assembly.py --screws` rebuilds them.
 - `step/boom_assembly_with_tufty_model.step`: the same with Pimoroni's case model, for checking in Fusion. It stays out of the public upload.
+- `docs/assembly_guide_zip_ties.pdf`, `docs/assembly_guide_screws.pdf`: step-by-step assembly with an exploded picture per step, for one 220 mm stick (screen about 22 cm from the eye). `cad/assembly_guide.py` rebuilds them.
 - `step/assembly.step`, `docs/assembly_exploded.png`: the first close mount, kept for reference.

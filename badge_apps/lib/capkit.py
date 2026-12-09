@@ -76,7 +76,7 @@ DEFAULTS = {
     "plus": "B",            # pad + (any of A B C UP DOWN, or None)
     "minus": "B",           # pad - (the launcher: None)
     "recal_ms": 1500,       # pad - held this long: recentre
-    "pad_home_ms": 1000,    # pad + and - held this long: HOME
+    "pad_home_ms": 3000,    # pad + and - held this long: HOME (1 s reset apps by accident)
     # link
     "addr": None,           # None: search 0x64-0x67 (the standard block), then 0x42 (today's cap)
     "poll_ms": 40,

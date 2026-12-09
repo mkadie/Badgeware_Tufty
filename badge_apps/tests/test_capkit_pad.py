@@ -135,7 +135,10 @@ def test_plus_and_minus_held_go_home_except_in_the_launcher(penv):
     kit = make()
     frame(kit)
     pad.down = {"+", "-"}
-    for _ in range(25):
+    for _ in range(25):                   # 1.25 s: a quick double press is no HOME
+        frame(kit)
+    assert not homes
+    for _ in range(int(capkit.DEFAULTS["pad_home_ms"] / 50)):
         frame(kit)
     assert homes
     homes.clear()
@@ -143,7 +146,7 @@ def test_plus_and_minus_held_go_home_except_in_the_launcher(penv):
     kit = make(home=False, minus=None)
     frame(kit)
     pad.down = {"+", "-"}
-    for _ in range(25):
+    for _ in range(int(capkit.DEFAULTS["pad_home_ms"] / 50) + 5):
         frame(kit)
     assert not homes
 

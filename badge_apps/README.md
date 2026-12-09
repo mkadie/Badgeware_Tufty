@@ -30,7 +30,7 @@ when it is plugged in too; its head pointing wins over the stick.
 | + | B (selects in the launcher) |
 | − | B in apps; nothing in the launcher |
 | − held 1.5 s | recentre: this head pose is the zero (the stick's zero is kept across apps) |
-| + and − held 1 s | HOME (not in the launcher) |
+| + and − held 3 s | HOME (not in the launcher, nor in Bunny Feeding Frenzy, where both throw) |
 | head tilt left/right, nod up/down (the stick) | A / C, UP / DOWN, like the cap's head |
 
 The stick steers only while a pad is connected and no cap is, so a stick held in the

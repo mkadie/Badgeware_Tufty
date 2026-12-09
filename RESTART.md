@@ -6,7 +6,8 @@
   Stick**, tilt as with the cap. Either direction pad navigates (face buttons by
   position), + selects, − held recentres the IMU; in Bunny Feeding Frenzy + and − throw;
   in other apps the directions are the arrows and + / − are B. Added without being asked:
-  + and − held 1 s = HOME (like the long puff), off in the launcher.
+  + and − held 3 s = HOME (like the long puff), off in the launcher and in BFF (both throw;
+  the 1 s chord reset the badge mid-app on 2026-12-08).
 - Code: `badge_apps/lib/qwstpad_badge.py` (driver, 0x21/0x25/0x27; 0x23 is the stick's
   light sensor), `badge_apps/lib/stick_tilt.py` (tilt flat or standing in the bay),
   capkit 1.1 (pad + stick sources), Cap Setup (Pad / Stick tilt items, live pad view),
@@ -236,7 +237,7 @@ is off; that sensor is being dropped anyway -- the LPS28 does sip and puff.
 A/C/UP/DOWN aim (hold to speed up) · B = click/throw · A+C pause · UP+DOWN recentre ·
 HOME or title QUIT = launcher. Cap: sip or puff = B, double puff = pause. Name entry: UP/DOWN letter,
 C next, A back, B save. Qw/ST Pad: either direction pad = arrows, + or − = B, − held = recentre,
-+ and − held = HOME.
++ and − held 3 s = HOME in the other apps (in the game they just throw).
 
 ## Next (needs the devices on the bench)
 

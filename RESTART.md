@@ -1,6 +1,6 @@
 # RESTART — read this first
 
-## STATE 2026-12-08 (evening) — Qw/ST Pad + Multi-Sensor Stick input, NOT on the badge yet
+## STATE 2026-12-08 (evening) — Qw/ST Pad + Multi-Sensor Stick input, WORKS on the badge
 
 - Owner asked for a variant without the cap: **Qw/ST Pad (10 buttons) + Multi-Sensor
   Stick**, tilt as with the cap. Either direction pad navigates (face buttons by
@@ -16,8 +16,13 @@
   `tools/pad_sim.py`. Deploy copies the two new lib files (both scripts).
 - Tested without hardware: badge_apps pytest 37, capkit + pad + stick on unix MicroPython,
   launcher/Cap Setup smoke, game MicroPython smoke, badge_sim tour, pad_sim, desktop start.
-- **Unchecked on hardware:** ABXY positions, the stick's signs in the bay, pad fps cost,
-  LED 1. Deploy: double-tap RESET, `badge_apps/tools/deploy_cap_apps.sh --mount
+- **On hardware (owner, 2026-12-08 18:30):** d-pad menu, + launches, − held recentres,
+  head tilt right way with NO flips (stick hanging vertically from the brim in front of
+  the eyes, PCB facing the eye, long side left-right, connectors left/right), BFF plays
+  ("game works") at 41 fps mean (23–44; the cap path ran ~22). + and − held 1 s reset the
+  badge mid-app -> fixed (3857170 / 51d0cf3) and redeployed.
+- **Still unchecked:** ABXY positions, the stick in the bay itself, LED 1, the 3 s HOME
+  chord in a stock app. Deploy: double-tap RESET, `badge_apps/tools/deploy_cap_apps.sh --mount
   /media/arduino/TUFTY` and `bunnyfeedingfrenzy/tools/deploy.sh --mount ...`, eject, RESET.
 
 ## STATE 2026-12-08 — cap mount added (`cap_mount/`)

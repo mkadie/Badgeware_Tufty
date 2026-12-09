@@ -170,6 +170,11 @@ top of `cad/boom.py` and re-run. STEP files are included for Fusion 360 and othe
 - The cradle is fitted to Pimoroni's Tufty 2350 case model.
 - Reading distance: Boccardo 2020, <https://pmc.ncbi.nlm.nih.gov/articles/PMC8093538>
 
+### Licence
+
+The models and the badge software are free for noncommercial use (PolyForm Noncommercial
+1.0.0 in the repositories). The Sip-N-Puff firmware is MIT.
+
 More of my projects and the Sip-N-Puff: <https://tssfaa.com>
 
 ---
@@ -200,6 +205,6 @@ accessibility, sip and puff, adaptive gaming, hands-free, no supports
 
 ## Category and licence
 
-Category: Gadgets (or Hobby & Makers). Licence: pick it on Printables when you upload.
-The Sip-N-Puff repository is MIT; the badge repository and the game don't have a licence
-file yet.
+Category: Gadgets (or Hobby & Makers). Licence on Printables: **Creative Commons,
+Attribution, Noncommercial** (CC BY-NC) is the closest match to the repositories'
+PolyForm Noncommercial 1.0.0. The Sip-N-Puff firmware is MIT.

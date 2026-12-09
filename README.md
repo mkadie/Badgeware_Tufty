@@ -110,3 +110,9 @@ Full contract: `SipNPuff/docs/I2C_TARGET_PROTOCOL.md`. Badge-side plan for using
 when the cap has its own supply. Pull-ups on the badge only. The badge's Qw/ST port is
 reported as I2C0 on GP4 / GP5 with the RTC on the same bus — unverified until the step-0
 scan in the handoff.
+
+## License
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md): free for any noncommercial use; ask for
+commercial use. Pimoroni's stock apps in `badge_apps/apps/` stay MIT, and the submodules
+have their own licences: see [NOTICE.md](NOTICE.md).

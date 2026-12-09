@@ -21,6 +21,11 @@
   the eyes, PCB facing the eye, long side left-right, connectors left/right), BFF plays
   ("game works") at 41 fps mean (23–44; the cap path ran ~22). + and − held 1 s reset the
   badge mid-app -> fixed (3857170 / 51d0cf3) and redeployed.
+- **Then (owner):** tilt L/R was reversed in BFF only, and its menus were unreachable by
+  pad. Fixed in 638bcaa: BFF menus step a yellow frame by d-pad, + picks, short − goes
+  back (− on the title leaves the game), hints say +; AIM FLIP now has a TILT pair and a
+  HEAD pair (the old shared flip, likely set for the cap, stays with HEAD). If tilt is
+  still reversed: Settings -> FLIP L/R (shows the tilt pair in TILT mode).
 - **Still unchecked:** ABXY positions, the stick in the bay itself, LED 1, the 3 s HOME
   chord in a stock app. Deploy: double-tap RESET, `badge_apps/tools/deploy_cap_apps.sh --mount
   /media/arduino/TUFTY` and `bunnyfeedingfrenzy/tools/deploy.sh --mount ...`, eject, RESET.
@@ -243,6 +248,7 @@ A/C/UP/DOWN aim (hold to speed up) · B = click/throw · A+C pause · UP+DOWN re
 HOME or title QUIT = launcher. Cap: sip or puff = B, double puff = pause. Name entry: UP/DOWN letter,
 C next, A back, B save. Qw/ST Pad: either direction pad = arrows, + or − = B, − held = recentre,
 + and − held 3 s = HOME in the other apps (in the game they just throw).
+In BFF's menus: d-pad steps, + picks, − back (title: leave the game).
 
 ## Next (needs the devices on the bench)
 

@@ -1,3 +1,5 @@
+> **Unreviewed ADHD slop / Brain Dump post AI assistant pass**
+
 # Why assistive input devices need standard, affordable test devices
 
 **Claim.** An assistive input device (a sip-and-puff, a switch, a head pointer) is only

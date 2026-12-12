@@ -1,3 +1,5 @@
+> **Unreviewed ADHD slop / Brain Dump post AI assistant pass**
+
 # Play the badge with the Sip-N-Puff cap
 
 The **Sip-N-Puff** cap holds a breath-pressure sensor (for sip and puff) and an IMU

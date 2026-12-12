@@ -1,3 +1,5 @@
+> **Unreviewed ADHD slop / Brain Dump post AI assistant pass**
+
 # Stock Badgeware apps on the Sip-N-Puff cap
 
 Every app that came with the Tufty 2350 (firmware `bw-1.29.0`) was reviewed for the

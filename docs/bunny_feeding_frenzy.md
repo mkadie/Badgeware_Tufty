@@ -1,3 +1,5 @@
+> **Unreviewed ADHD slop / Brain Dump post AI assistant pass**
+
 # How to play Bunny Feeding Frenzy on the badge
 
 *An input-device trainer from [R.O.A.R.](https://tssfaa.com): aim a carrot, feed the

@@ -1,3 +1,5 @@
+> **Unreviewed ADHD slop / Brain Dump post AI assistant pass**
+
 # Cap boom HUD mount for the Tufty 2350
 
 ![Worn: the boom runs from the brim to the badge, the screen hangs in front of the eyes](../../docs/photos/side_view_wearing.jpg)

@@ -1,3 +1,5 @@
+> **Unreviewed ADHD slop / Brain Dump post AI assistant pass**
+
 # Play the badge with a button pad and a head-tilt sensor
 
 This setup needs no sip-and-puff device. A **Qw/ST Pad** gives you 10 buttons, and a

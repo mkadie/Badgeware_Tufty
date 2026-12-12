@@ -1,3 +1,5 @@
+> **Unreviewed ADHD slop / Brain Dump post AI assistant pass**
+
 # Badgeware_Tufty: a hands-free Tufty 2350 for the Sip-N-Puff
 
 ![Wearing the cap HUD: the Tufty 2350 hangs in front of the eyes, a Qw/ST Pad in hand](docs/photos/front_view_wearing.jpg)

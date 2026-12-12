@@ -1,3 +1,5 @@
+> **Unreviewed ADHD slop / Brain Dump post AI assistant pass**
+
 # Printables write-up: Tufty 2350 Cap HUD
 
 Contest: [Pimoroni Badgeware Cyberdecks](https://www.printables.com/contest/536-pimoroni-badgeware-cyberdecks),

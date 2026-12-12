@@ -1,3 +1,5 @@
+> **Unreviewed ADHD slop / Brain Dump post AI assistant pass**
+
 # Two short videos for the Printables listing (about 60 s each, vertical works for Shorts too)
 
 ## Video 1: "Print it, set it up" (build)

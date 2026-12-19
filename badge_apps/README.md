@@ -122,7 +122,7 @@ micropython tests/mpy_smoke_apps.py $PWD ../backups/tufty-20261203-163016   # Ca
   press could be seen twice.
 * The plus marks have not been seen on screen.
 * `pressed()` with no arguments is assumed to return a container.
-* Head steering needs the cap's IMU, which is still unproven (RESTART.md).
+* Head steering needs the cap's IMU, which is still unproven.
 * Sense calls `I2C()` itself and may re-clock the bus to 400 kHz under the cap.
 * Pad + stick (2026-12-08): works on the badge (menus, + launch, − recentre, tilt with
   the stick hanging in front of the eyes, the game at ~41 fps). Unchecked: the face

@@ -4,3 +4,13 @@ __pycache__/
 .DS_Store
 # badge backups from handoff step 0.1 can be large and personal: keep them out of git
 backups/
+
+# AI working files stay out of the public repository
+CLAUDE.md
+AGENTS.md
+RESTART.md
+*HANDOFF*.md
+*handoff*.md
+claude_*.md
+CLAUDE_*.md
+.claude/

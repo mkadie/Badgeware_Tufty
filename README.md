@@ -15,6 +15,12 @@ It comes with *Bunny Feeding Frenzy*, an input-device trainer, and makes the bad
 apps work with the cap and the pad. The 3D printed **cap boom** holds the badge about
 35 cm from your eyes and prints without supports.
 
+## Licensing
+
+The cap mount hardware and the badge software here are open source under MIT ([hardware](LICENSE-HARDWARE.txt),
+[software](LICENSE)). The *Bunny Feeding Frenzy* game is a separate project and is not open source: it is free for
+noncommercial use. [NOTICE.md](NOTICE.md) lists each folder and the third-party parts.
+
 By **TSSFAA** (T-Rex Successful, Slightly Famous, Autistic Adult): <https://tssfaa.com>.
 Entered in the Printables contest
 [Pimoroni Badgeware Cyberdecks](https://www.printables.com/contest/536-pimoroni-badgeware-cyberdecks).
@@ -113,6 +119,4 @@ scan in the handoff.
 
 ## License
 
-[PolyForm Noncommercial 1.0.0](LICENSE.md): free for any noncommercial use; ask for
-commercial use. Pimoroni's stock apps in `badge_apps/apps/` stay MIT, and the submodules
-have their own licences: see [NOTICE.md](NOTICE.md).
+See [Licensing](#licensing) at the top.

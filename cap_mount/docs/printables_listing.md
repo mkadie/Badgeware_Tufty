@@ -172,8 +172,8 @@ top of `cad/boom.py` and re-run. STEP files are included for Fusion 360 and othe
 
 ### Licence
 
-The models and the badge software are free for noncommercial use (PolyForm Noncommercial
-1.0.0 in the repositories). The Sip-N-Puff firmware is MIT.
+The models, the badge software and the Sip-N-Puff firmware are open source (MIT). The Bunny Feeding Frenzy game is
+free for noncommercial use (PolyForm Noncommercial 1.0.0).
 
 More of my projects and the Sip-N-Puff: <https://tssfaa.com>
 
@@ -206,5 +206,4 @@ accessibility, sip and puff, adaptive gaming, hands-free, no supports
 ## Category and licence
 
 Category: Gadgets (or Hobby & Makers). Licence on Printables: **Creative Commons,
-Attribution, Noncommercial** (CC BY-NC) is the closest match to the repositories'
-PolyForm Noncommercial 1.0.0. The Sip-N-Puff firmware is MIT.
+Attribution** (CC BY) is the closest match to the repository's MIT licence.
